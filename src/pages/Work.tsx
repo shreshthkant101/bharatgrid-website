@@ -3,7 +3,8 @@ import { APPLICATIONS_CLOSE, APPLY_URL, BROCHURE, fellowship } from "../academy/
 import { company } from "../company";
 import { Layout } from "../components/Layout";
 import { OpsViz } from "../components/Visuals";
-import { Arrow, Container, display, External, h2, Label, MoreLink, PageIntro, Reveal, Status } from "../components/ui";
+import { IMAGES } from "../images";
+import { Arrow, Container, display, External, h2, Label, MoreLink, PageIntro, Photo, Reveal, Status } from "../components/ui";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -131,6 +132,14 @@ function Resku() {
           </div>
         </div>
 
+        <Photo
+          img={IMAGES.family}
+          sizes="(min-width: 1240px) 1160px, 100vw"
+          ratio="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
+          caption="Resku starts with the people closest to you: family, and the friends who look out for you."
+          className="mt-14 md:mt-20"
+        />
+
         <div className="mt-16 md:mt-20">
           <Chapter n="1.1" label="The problem" title="Help often begins with a phone call that never gets made.">
             <Reveal className={prose}>
@@ -170,6 +179,12 @@ function Resku() {
                 battery, and everyday potholes and speed breakers produce the kind of jolts that confuse safety systems designed for other roads.
               </p>
             </Reveal>
+            <Photo
+              img={IMAGES.nightRoad}
+              sizes="(min-width: 768px) 760px, 100vw"
+              caption="Journeys that run late into the night are when families most want to know someone has reached."
+              className="mt-12"
+            />
           </Chapter>
 
           <Chapter n="1.3" label="What we planned" title="Start with the people who care most, and remove the need to ask.">
@@ -289,14 +304,23 @@ function Business() {
             </div>
           </div>
         </Reveal>
-        <Reveal className="mt-14 md:ml-[calc(33.333%+0.833rem)] md:mt-16">
-          <figure className="max-w-[560px] rounded-[20px] border border-line-strong/70 bg-paper p-4 sm:p-5">
-            <OpsViz className="h-auto w-full" />
-            <figcaption className="mt-3 px-1 text-[13px] leading-relaxed text-muted">
-              An illustration: every change is checked against the person’s role and recorded. A role that isn’t allowed to make a change is refused.
-            </figcaption>
-          </figure>
-        </Reveal>
+        <div className="mt-14 grid gap-8 md:mt-16 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <Photo
+            img={IMAGES.bus}
+            sizes="(min-width: 1024px) 700px, 100vw"
+            ratio="aspect-[4/3] sm:aspect-[16/10]"
+            caption="Passenger transport runs on bookings, vehicles, drivers and duties. Resku Business keeps them in one system."
+            className="lg:col-span-7"
+          />
+          <Reveal delay={120} className="lg:col-span-5">
+            <figure className="rounded-[20px] border border-line-strong/70 bg-paper p-4 sm:p-5">
+              <OpsViz className="h-auto w-full" />
+              <figcaption className="mt-3 px-1 text-[13px] leading-relaxed text-muted">
+                An illustration: every change is checked against the person’s role and recorded. A role that isn’t allowed to make a change is refused.
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
         <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-16 md:pl-[calc(33.333%+0.833rem)]">
           {BUSINESS.map(([title, text], i) => (
             <Reveal as="li" key={title} delay={(i % 2) * 80} className="border-t border-line-strong pt-5">

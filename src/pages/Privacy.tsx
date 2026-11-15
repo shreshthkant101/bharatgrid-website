@@ -7,7 +7,7 @@ const link = "underline decoration-line-strong decoration-1 underline-offset-[5p
 const MICROSOFT_PRIVACY = "https://www.microsoft.com/privacy/privacystatement";
 
 /** Change this date whenever the notice changes. */
-const UPDATED = "3 November 2026";
+const UPDATED = "15 November 2026";
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -95,6 +95,10 @@ export default function Privacy() {
             <p>
               This website is hosted by Cloudflare, which processes technical information such as your IP address to deliver its
               pages and to protect it from attacks.
+            </p>
+            <p>
+              Some photographs on this website are delivered by Unsplash’s image service (images.unsplash.com), which receives the same
+              kind of technical information, such as your IP address, in order to send the images to your browser.
             </p>
           </Part>
 

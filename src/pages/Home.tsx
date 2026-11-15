@@ -4,6 +4,7 @@ import { company } from "../company";
 import { Diagram } from "../components/Diagram";
 import { Layout } from "../components/Layout";
 import { AREA_VISUALS, SignalGrid } from "../components/Visuals";
+import { IMAGES, imgUrl, srcSet, type Img } from "../images";
 import { Arrow, Container, display, External, h2, Label, Lines, MoreLink, Reveal, Section, SectionHead, Status } from "../components/ui";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
@@ -212,6 +213,7 @@ const PRODUCTS = [
     text: "A safety app for families: shared journeys, automatic crash detection with a countdown to cancel, one-tap SOS, and alerts that wait for signal.",
     href: "/work#resku",
     more: "The case study",
+    img: IMAGES.family as Img,
   },
   {
     n: "02",
@@ -220,6 +222,7 @@ const PRODUCTS = [
     text: "An operations platform for passenger transport operators: bookings, dispatch, duty records, invoicing and customer accounts in one system.",
     href: "/work#resku-business",
     more: "More about Resku Business",
+    img: IMAGES.bus as Img,
   },
   {
     n: "03",
@@ -231,6 +234,37 @@ const PRODUCTS = [
     more: "BharatGrid Academy",
   },
 ];
+
+/** A product's picture in its row: a photograph for Resku and Resku Business, the stage path for the Academy. */
+function Thumb({ img }: { img?: Img }) {
+  const box = "relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-2xl sm:h-[104px] sm:w-[140px]";
+  if (!img) {
+    return (
+      <span aria-hidden="true" className={`${box} flex items-center justify-center bg-brand`}>
+        <svg viewBox="0 0 96 32" className="w-[70%] transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-110">
+          <path d="M10 16H86" stroke="var(--color-mint)" strokeWidth="1.5" strokeDasharray="3 4" />
+          <circle cx="10" cy="16" r="7" fill="var(--color-mint)" />
+          <circle cx="48" cy="16" r="7" fill="var(--color-brand)" stroke="var(--color-mint)" strokeWidth="1.5" />
+          <circle cx="86" cy="16" r="7" fill="var(--color-brand)" stroke="var(--color-mint)" strokeWidth="1.5" />
+        </svg>
+      </span>
+    );
+  }
+  return (
+    <span className={box}>
+      <img
+        src={imgUrl(img.id, 480)}
+        srcSet={srcSet(img.id)}
+        sizes="140px"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-110"
+        style={img.position ? { objectPosition: img.position } : undefined}
+      />
+    </span>
+  );
+}
 
 function Work() {
   return (
@@ -245,13 +279,15 @@ function Work() {
       <ul className="mt-14 border-t border-ink md:mt-20">
         {PRODUCTS.map((p, i) => (
           <Reveal as="li" key={p.name} delay={i * 80} className="border-b border-line-strong">
-            <a href={p.href} className="group relative grid gap-4 overflow-hidden py-8 md:grid-cols-12 md:items-baseline md:gap-8 md:py-10">
+            <a href={p.href} className="group relative grid gap-5 overflow-hidden py-7 md:grid-cols-12 md:items-center md:gap-8 md:py-8">
               {/* a wash that fills the row on hover */}
               <span aria-hidden="true" className="absolute inset-0 -z-0 origin-left scale-x-0 bg-sage transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-x-100" />
-              <span className="relative font-mono text-[12px] text-accent-ink md:col-span-1">{p.n}</span>
-              <span className="relative md:col-span-5">
-                <span className={`${display} block text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1] transition-transform duration-500 group-hover:translate-x-2`}>{p.name}</span>
-                <span className="mt-3 block">
+              <span className="relative hidden font-mono text-[12px] text-accent-ink md:col-span-1 md:block">{p.n}</span>
+              <span className="relative flex items-center gap-5 md:col-span-6 md:gap-7">
+                <Thumb img={p.img} />
+                <span className="min-w-0">
+                <span className={`${display} block text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02] transition-transform duration-500 group-hover:translate-x-1.5`}>{p.name}</span>
+                <span className="mt-2.5 block">
                   <Status>
                     {p.closes ? (
                       <span data-closes={APPLICATIONS_CLOSE.toISOString()} data-closed="Talent · applications for 2027 have closed">
@@ -262,8 +298,9 @@ function Work() {
                     )}
                   </Status>
                 </span>
+                </span>
               </span>
-              <span className="relative max-w-[52ch] text-[16px] leading-[1.7] text-body md:col-span-5">{p.text}</span>
+              <span className="relative max-w-[52ch] text-[16px] leading-[1.7] text-body md:col-span-4">{p.text}</span>
               <span className="relative hidden justify-end md:col-span-1 md:flex">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/25 transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-paper">
                   <Arrow />

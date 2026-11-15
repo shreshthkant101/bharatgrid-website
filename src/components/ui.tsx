@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { imgUrl, srcSet, type Img } from "../images";
 
 /** The official wordmark: name with the saffron, navy and green underline from the company letterhead. */
 export function Logo({ tone = "ink" }: { tone?: "ink" | "paper" }) {
@@ -202,6 +203,42 @@ export function PageIntro({
         </div>
       </Container>
     </header>
+  );
+}
+
+/** A photograph that unveils as it scrolls into view, credited underneath. */
+export function Photo({
+  img,
+  sizes,
+  ratio = "aspect-[16/10]",
+  caption,
+  className = "",
+}: {
+  img: Img;
+  sizes: string;
+  ratio?: string;
+  caption?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <figure className={className}>
+      <Reveal className={`photo overflow-hidden rounded-[20px] bg-line ${ratio}`}>
+        <img
+          src={imgUrl(img.id, 1200)}
+          srcSet={srcSet(img.id)}
+          sizes={sizes}
+          alt={img.alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+          style={img.position ? { objectPosition: img.position } : undefined}
+        />
+      </Reveal>
+      <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[12.5px] leading-relaxed text-muted">
+        {caption && <span className="max-w-[60ch] text-body">{caption}</span>}
+        <span>Photo: {img.credit}, Unsplash</span>
+      </figcaption>
+    </figure>
   );
 }
 

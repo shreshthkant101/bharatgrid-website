@@ -259,6 +259,26 @@
   transform: none;
 }
 
+/* Photographs unveil upwards from a rounded mask while the image settles from a slight zoom. */
+.js [data-reveal].photo {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(22% 0 0 0 round 20px);
+  transition: clip-path 1.3s var(--ease-out-soft);
+}
+.js [data-reveal].photo.is-in,
+.reveal-all .photo {
+  clip-path: inset(0 0 0 0 round 20px);
+}
+.js [data-reveal].photo img {
+  transform: scale(1.12);
+  transition: transform 1.8s var(--ease-out-soft);
+}
+.js [data-reveal].photo.is-in img,
+.reveal-all .photo img {
+  transform: none;
+}
+
 /* First-screen entrance: short, and never on the h1, so the largest text paints at once. */
 @keyframes enter {
   from {
@@ -491,6 +511,12 @@ details.qa[open] .qa-icon {
   }
   .js [data-reveal] .day-sun {
     transform: translateX(var(--x));
+    transition: none;
+  }
+  .js [data-reveal].photo,
+  .js [data-reveal].photo img {
+    clip-path: none;
+    transform: none;
     transition: none;
   }
   .btn,
