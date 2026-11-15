@@ -124,7 +124,7 @@ previews, and long-cache headers on hashed assets.
 | `/about` | Navigational / informational: about, legal identity, location, is it a government company | About BharatGrid Systems \| Indian AI/ML engineering company | An engineering company, built for the long term. |
 | `/engineering` | Informational: what BharatGrid builds and researches; capability queries | Engineering & Research: applied AI/ML \| BharatGrid Systems | Research-driven engineering, grounded in real products. |
 | `/work` | Navigational / commercial: Resku, Resku Business, Academy | Our Work: Resku and Resku Business \| BharatGrid Systems | Products where our engineering meets real use. |
-| `/academy` | Navigational / transactional: BharatGrid Academy, Business Fellowship, how to apply | Business Fellowship '27 · BharatGrid Academy (unchanged) | Business Fellowship '27 |
+| `/academy` | Navigational / transactional: BharatGrid Academy, Business Fellowship, how to apply | Business Fellowship Programme '27 · BharatGrid Academy | BharatGrid Academy's Business Fellowship Programme '27 (free evening classes; paid internship and full-time roles on performance) |
 | `/contact` | Navigational: contact, address, phone, email | Contact BharatGrid Systems \| Enquiries and support | Get in touch. |
 
 Meta descriptions are in `src/site/pages.ts`; each is unique and states plainly what the page contains. Titles stay within 60 characters and descriptions within 155, so results show them whole; the build fails otherwise.

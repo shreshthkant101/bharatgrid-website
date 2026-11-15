@@ -68,7 +68,7 @@ const academy = () => ({
   "@id": IDS.academy,
   name: "BharatGrid Academy",
   url: abs("/academy"),
-  description: "The professional training and talent development initiative of BharatGrid Systems. Its first programme is Business Fellowship ’27.",
+  description: "The professional training and talent development initiative of BharatGrid Systems. Its first programme is the Business Fellowship Programme ’27.",
   parentOrganization: { "@id": IDS.org },
 });
 

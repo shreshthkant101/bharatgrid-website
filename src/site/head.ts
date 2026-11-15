@@ -19,7 +19,7 @@ export function head(meta: PageMeta): string {
       ? `<meta name="robots" content="noindex, follow" />`
       : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
     meta.noindex ? "" : `<link rel="canonical" href="${url}" />`,
-    `<meta name="theme-color" content="${meta.theme ?? "#f8f6f1"}" />`,
+    `<meta name="theme-color" content="${meta.theme ?? "#faf9f6"}" />`,
     `<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />`,
     `<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,

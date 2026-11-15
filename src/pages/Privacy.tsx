@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { company } from "../company";
 import { Layout } from "../components/Layout";
-import { Container, PageIntro } from "../components/ui";
+import { Container, display, PageIntro } from "../components/ui";
 
 const link = "underline decoration-line-strong decoration-1 underline-offset-[5px] transition-colors hover:decoration-ink";
 const MICROSOFT_PRIVACY = "https://www.microsoft.com/privacy/privacystatement";
@@ -12,7 +12,7 @@ const UPDATED = "3 November 2026";
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="grid gap-6 border-t border-line pt-10 first:border-t-0 first:pt-0 md:grid-cols-12 md:gap-10">
-      <h2 id={id} className="text-[1.3rem] font-medium leading-snug tracking-[-0.02em] md:col-span-4">
+      <h2 id={id} className={`${display} text-[1.6rem] leading-snug md:col-span-4`}>
         {title}
       </h2>
       <div className="max-w-[64ch] space-y-5 text-[16px] leading-[1.75] text-body md:col-span-8">{children}</div>
@@ -86,7 +86,7 @@ export default function Privacy() {
               <button
                 type="button"
                 data-analytics-toggle
-                className="mt-4 inline-flex h-11 items-center rounded-full border border-ink px-5 text-[15px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+                className="btn btn-outline mt-4 min-h-[44px] px-5"
               />
             </div>
           </Part>
@@ -100,7 +100,7 @@ export default function Privacy() {
 
           <Part id="applications" title="If you apply to BharatGrid Academy">
             <p>
-              Applications for Business Fellowship ’27 are made through a Google Form, which Google hosts. We use what you send to
+              Applications for the Business Fellowship Programme ’27 are made through a Google Form, which Google hosts. We use what you send to
               assess your application and to contact you about it.
             </p>
           </Part>

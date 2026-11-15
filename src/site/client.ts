@@ -1,7 +1,10 @@
-// The corporate pages' only script (their HTML is prerendered and ships no React): the font, the stylesheet,
-// the mobile menu, the header's scrolled border, scroll reveals, links from the old one-page site, and
-// closing-date text, and analytics (analytics.ts). /academy loads it too, beside its React app.
+// The corporate pages' only script (their HTML is prerendered and ships no React): the fonts, the stylesheet,
+// the mobile menu, the header's scrolled border, scroll reveals, pausing illustrations while off screen, links
+// from the old one-page site, closing-date text, and analytics (analytics.ts). /academy loads it too, beside
+// its React app.
 import "@fontsource-variable/inter";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
 import "../index.css";
 import { analyticsControl, startAnalytics } from "./analytics";
 
@@ -59,6 +62,19 @@ function reveal() {
   els.forEach((el) => io.observe(el));
 }
 
+/** Looping illustrations ([data-anim]) only move while they are on screen, to spare phones' batteries. */
+function animateWhenVisible() {
+  const els = document.querySelectorAll<HTMLElement>("[data-anim]");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach((el) => el.setAttribute("data-active", ""));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.toggleAttribute("data-active", e.isIntersecting);
+  });
+  els.forEach((el) => io.observe(el));
+}
+
 /** The old site was one page; its section links now live on their own pages. */
 function legacyAnchors() {
   if (location.pathname !== "/") return;
@@ -82,6 +98,7 @@ function deadlines() {
 legacyAnchors();
 header();
 reveal();
+animateWhenVisible();
 deadlines();
 analyticsControl();
 startAnalytics();

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { company, NAV, telHref, type Page } from "../company";
 import { Container, External, Logo } from "./ui";
 
-const link = "text-[14px] text-body transition-colors hover:text-ink";
+const link = "link-draw text-[14px] text-body transition-colors hover:text-ink";
 
 function Column({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
@@ -15,14 +15,14 @@ function Column({ title, children, className }: { title: string; children: React
 
 export function Footer({ page = "home" }: { page?: Page }) {
   return (
-    <footer className="border-t border-line bg-paper pb-12 pt-20 md:pt-24">
-      <Container>
+    <footer className="relative overflow-hidden border-t border-line bg-paper-2 pb-12 pt-20 md:pt-24">
+      <Container className="relative">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <a href="/" aria-label="BharatGrid Systems home" className="inline-block">
               <Logo />
             </a>
-            <p className="mt-6 max-w-[38ch] text-[14px] leading-[1.7] text-body">
+            <p className="mt-6 max-w-[34ch] font-display text-[1.45rem] leading-[1.3] text-ink">
               An Indian software and AI/ML engineering company, building research-driven products and intelligent systems.
             </p>
           </div>
@@ -55,7 +55,7 @@ export function Footer({ page = "home" }: { page?: Page }) {
               </li>
               <li>
                 <a href="/academy#programme" className={link}>
-                  Business Fellowship ’27
+                  Business Fellowship Programme ’27
                 </a>
               </li>
             </Column>
@@ -88,7 +88,7 @@ export function Footer({ page = "home" }: { page?: Page }) {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-8 border-t border-line pt-10 md:flex-row md:items-end md:justify-between">
+        <div className="mt-16 flex flex-col gap-8 border-t border-line-strong/70 pt-10 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2 text-[13px] leading-relaxed text-muted">
             <p className="font-medium text-ink/80">{company.legalName}</p>
             <p>Registered office: {company.registeredOffice.join(", ")}</p>
@@ -101,7 +101,7 @@ export function Footer({ page = "home" }: { page?: Page }) {
               </a>
             </p>
           </div>
-          <p lang="hi" className="font-deva text-[15px] tracking-[0.02em] text-ink/60" title="The nation's interest above all">
+          <p lang="hi" className="font-deva text-[clamp(1.4rem,2.4vw,1.9rem)] tracking-[0.02em] text-ink/70" title="The nation's interest above all">
             {company.motto}
           </p>
         </div>

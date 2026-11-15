@@ -59,7 +59,7 @@ export const PAGES: PageMeta[] = [
     path: "/work",
     title: "Our Work: Resku and Resku Business | BharatGrid Systems",
     description:
-      "Resku, a personal safety app; Resku Business, an operations platform for transport operators; and BharatGrid Academy. Products built by BharatGrid Systems.",
+      "Resku, a personal safety app; Resku Business, an operations platform for transport operators; and BharatGrid Academy. Built by BharatGrid Systems.",
     crumb: "Our Work",
     type: "CollectionPage",
     og: { image: "/og/work.jpg", alt: "Our work: Resku, Resku Business and BharatGrid Academy" },
@@ -68,13 +68,12 @@ export const PAGES: PageMeta[] = [
     page: "academy",
     file: "academy.html",
     path: "/academy",
-    title: "Business Fellowship ’27 · BharatGrid Academy",
+    title: "Business Fellowship Programme ’27 · BharatGrid Academy",
     description:
-      "BharatGrid Academy’s first programme: 24 weeks, ten seats. 12 weeks of training, 12 weeks of real marketing or sales work, then full-time roles.",
+      "Free evening classes in marketing and sales in Mohali, Mon–Fri 6–8 PM. Then a paid internship and full-time roles for those who perform well. 10 places.",
     crumb: "BharatGrid Academy",
     type: "WebPage",
-    og: { image: "/og-academy.jpg", alt: "Business Fellowship ’27, BharatGrid Academy" },
-    theme: "#fafbf9",
+    og: { image: "/og-academy.jpg", alt: "BharatGrid Academy’s Business Fellowship Programme ’27: free evening classes in marketing and sales" },
   },
   {
     page: "contact",

@@ -8,7 +8,7 @@ import { Reveal } from "./ui";
 const PRODUCTS = [
   { name: "Resku", note: "Personal safety · in testing", y: 120 },
   { name: "Resku Business", note: "Transport operations · in development", y: 235 },
-  { name: "BharatGrid Academy", note: "Talent · first cohort January 2027", y: 350 },
+  { name: "BharatGrid Academy", note: "Talent · first cohort from January 2027", y: 350 },
 ];
 
 const CAPABILITIES = [
@@ -52,8 +52,8 @@ function Drawing() {
           pathLength={1}
           d={curve(290, PRODUCTS[p].y, 438, CAPABILITIES[c].y)}
           fill="none"
-          stroke="var(--color-ink)"
-          strokeWidth="1.2"
+          stroke="var(--color-brand)"
+          strokeWidth="1.4"
           style={{ "--len": 1, "--d": `${i * 120}ms` } as CSSProperties}
         />
       ))}
@@ -72,7 +72,7 @@ function Drawing() {
 
       {PRODUCTS.map((p) => (
         <g key={p.name}>
-          <rect x="0" y={p.y - 5} width="10" height="10" fill="var(--color-ink)" />
+          <rect x="0" y={p.y - 5} width="10" height="10" fill="var(--color-brand)" />
           <text x="24" y={p.y + 5} fontSize="17" fontWeight="500" fill="var(--color-ink)">
             {p.name}
           </text>
@@ -84,7 +84,7 @@ function Drawing() {
 
       {CAPABILITIES.map((c) => (
         <g key={c.name}>
-          <circle cx="444" cy={c.y} r="5.5" fill="var(--color-paper)" stroke="var(--color-ink)" strokeWidth="1.4" />
+          <circle cx="444" cy={c.y} r="5.5" fill="var(--color-paper)" stroke="var(--color-brand)" strokeWidth="1.6" />
           <text x="460" y={c.y + 5} fontSize="15" fill="var(--color-ink)">
             {c.name}
           </text>
@@ -93,7 +93,7 @@ function Drawing() {
 
       <g className="fade" style={{ "--d": "1100ms" } as CSSProperties}>
         <rect x="830" y={DIRECTION.y - 62} width="288" height="124" fill="none" stroke="var(--color-line-strong)" strokeWidth="1.2" strokeDasharray="3 5" />
-        <circle cx="854" cy={DIRECTION.y - 30} r="5" fill="var(--color-saffron)" />
+        <circle cx="854" cy={DIRECTION.y - 30} r="5" fill="var(--color-accent)" />
         <text x="870" y={DIRECTION.y - 25} fontSize="17" fontWeight="500" fill="var(--color-ink)">
           {DIRECTION.name}
         </text>
@@ -111,13 +111,13 @@ export function Diagram() {
   return (
     <figure aria-labelledby="diagram-caption">
       <Reveal>
-        <div className="dot-grid border border-line bg-paper px-6 py-10 sm:px-10 md:py-14">
+        <div className="dot-grid rounded-[20px] border border-line-strong/70 bg-paper px-6 py-10 sm:px-10 md:py-14">
           <Drawing />
           <div className="lg:sr-only">
             <Group title="Products and initiatives">
               {PRODUCTS.map((p) => (
                 <li key={p.name} className="flex items-start gap-3">
-                  <span aria-hidden="true" className="mt-[7px] h-2 w-2 shrink-0 bg-ink" />
+                  <span aria-hidden="true" className="mt-[7px] h-2 w-2 shrink-0 bg-brand" />
                   <span>
                     <span className="block text-[16px] font-medium">{p.name}</span>
                     <span className="block text-[13px] text-muted">{p.note}</span>
@@ -129,7 +129,7 @@ export function Diagram() {
             <Group title="Capabilities we keep">
               {CAPABILITIES.map((c) => (
                 <li key={c.name} className="flex items-center gap-3 text-[15px]">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-ink bg-paper" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-brand bg-paper" />
                   {c.name}
                 </li>
               ))}
@@ -138,7 +138,7 @@ export function Diagram() {
             <Group title="Direction">
               <li className="border border-dashed border-line-strong p-4">
                 <span className="flex items-center gap-3 text-[16px] font-medium">
-                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-saffron" />
+                  <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full bg-accent" />
                   {DIRECTION.name}
                 </span>
                 <span className="mt-1 block text-[13px] text-muted">{DIRECTION.note.join(" ")}</span>
@@ -165,5 +165,5 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Down({ dashed = false }: { dashed?: boolean }) {
-  return <span aria-hidden="true" className={`my-6 ml-[3px] block h-8 w-0 border-l ${dashed ? "border-dashed border-line-strong" : "border-ink"}`} />;
+  return <span aria-hidden="true" className={`my-6 ml-[3px] block h-8 w-0 border-l ${dashed ? "border-dashed border-line-strong" : "border-brand"}`} />;
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { company, telHref } from "../company";
 import { Layout } from "../components/Layout";
-import { Container, PageIntro, Reveal } from "../components/ui";
+import { Container, display, PageIntro, Reveal } from "../components/ui";
 
 const link = "underline decoration-line-strong decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink";
 
@@ -17,7 +17,7 @@ const ROUTES: { title: string; text: string; action: ReactNode }[] = [
   },
   {
     title: "BharatGrid Academy",
-    text: "Questions about Business Fellowship ’27 and how to apply. Most answers are on the Academy page.",
+    text: "Questions about the Business Fellowship Programme ’27 and how to apply. Most answers are on the Academy page.",
     action: (
       <>
         <a href="/academy" className={link}>
@@ -48,7 +48,11 @@ export default function Contact() {
       <PageIntro
         crumb="Contact"
         label="Contact"
-        title="Get in touch."
+        title={
+          <>
+            Get in <em className="text-brand">touch.</em>
+          </>
+        }
         lede={<p>For business enquiries, partnerships, BharatGrid Academy and official correspondence, please contact us using the details below.</p>}
       />
 
@@ -59,8 +63,9 @@ export default function Contact() {
           </h2>
           <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
             {ROUTES.map((r, i) => (
-              <Reveal as="li" key={r.title} delay={i * 90} className="flex flex-col border-t border-ink pt-7">
-                <h3 className="text-[1.3rem] font-medium tracking-[-0.02em]">{r.title}</h3>
+              <Reveal as="li" key={r.title} delay={i * 90} className="group flex flex-col rounded-[20px] border border-line-strong/70 bg-paper p-7 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:border-ink/40 hover:shadow-[0_24px_50px_-30px_rgb(29_36_32/0.45)] sm:p-8">
+                <span aria-hidden="true" className="mb-6 block font-mono text-[12px] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className={`${display} text-[1.7rem] leading-tight`}>{r.title}</h3>
                 <p className="mt-3 text-[15.5px] leading-[1.7] text-body">{r.text}</p>
                 <div className="mt-auto pt-8 text-[16px] text-ink">{r.action}</div>
               </Reveal>

@@ -1,28 +1,40 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Layout } from "../components/Layout";
-import { Container, Label, MoreLink, PageIntro, Reveal, Section, SectionHead } from "../components/ui";
+import { AREA_VISUALS, SensingViz } from "../components/Visuals";
+import { Container, display, Label, MoreLink, PageIntro, Reveal, Section, SectionHead } from "../components/ui";
+
+const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 const prose = "space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.8] text-body";
 
 function Area({ id, n, title, where, children, points }: { id: string; n: string; title: string; where: string; children: ReactNode; points: string[] }) {
+  const Visual = AREA_VISUALS[id as keyof typeof AREA_VISUALS];
   return (
     <article id={id} aria-labelledby={`${id}-title`} className="grid gap-8 border-t border-line-strong py-16 md:grid-cols-12 md:gap-10 md:py-20">
-      <Reveal className="md:col-span-4">
+      <Reveal className="md:col-span-5 lg:col-span-4">
         <div className="md:sticky md:top-28">
-          <p className="font-mono text-[12px] text-accent">{n}</p>
-          <h3 id={`${id}-title`} className="mt-3 max-w-[18ch] text-[clamp(1.4rem,2.2vw,1.85rem)] font-medium leading-[1.15] tracking-[-0.025em]">
+          <p className="font-mono text-[12px] text-accent-ink">{n}</p>
+          <h3 id={`${id}-title`} className={`${display} mt-3 max-w-[18ch] text-[clamp(1.7rem,2.6vw,2.2rem)] leading-[1.1]`}>
             {title}
           </h3>
-          <p className="mt-4 text-[13px] text-muted">{where}</p>
+          <p className="mt-4 inline-flex items-center gap-2 text-[13px] text-muted">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
+            {where}
+          </p>
+          {Visual && (
+            <div className="mt-8 rounded-2xl border border-line-strong/70 bg-paper p-4 sm:p-5">
+              <Visual className="h-auto w-full" />
+            </div>
+          )}
         </div>
       </Reveal>
-      <div className="md:col-span-8">
+      <div className="md:col-span-7 lg:col-span-8">
         <Reveal className={prose}>{children}</Reveal>
         <Reveal>
           <ul className="mt-10 grid gap-x-10 gap-y-4 border-t border-line pt-8 sm:grid-cols-2">
             {points.map((p) => (
               <li key={p} className="flex gap-3 text-[15px] leading-[1.6] text-ink">
-                <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-ink" />
+                <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 {p}
               </li>
             ))}
@@ -40,7 +52,7 @@ function Current() {
         id="current-title"
         n="01"
         label="Current work"
-        title="What we build today."
+        title={["What we", <em className="text-brand">build today.</em>]}
         intro={<p>Every area here is in working code, in products that are in testing or development. Results are described in words, not marketing numbers.</p>}
       />
       <div className="mt-16 md:mt-20">
@@ -165,23 +177,36 @@ const METHOD = [
 
 function Method() {
   return (
-    <Section id="method" tone="paper-2">
-      <SectionHead
-        id="method-title"
-        n="02"
-        label="How we work"
-        title="Engineering as a research practice."
-        intro={<p>We treat our own systems as subjects of study. The habits below are how we keep what we build honest.</p>}
-      />
-      <ol className="mt-16 grid gap-x-12 gap-y-10 md:mt-20 md:grid-cols-2">
-        {METHOD.map(([title, text], i) => (
-          <Reveal as="li" key={title} delay={(i % 2) * 90} className="border-t border-line-strong pt-6">
-            <p className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, "0")}</p>
-            <h3 className="mt-3 text-[18px] font-medium tracking-[-0.015em]">{title}</h3>
-            <p className="mt-2 max-w-[52ch] text-[15.5px] leading-[1.7] text-body">{text}</p>
-          </Reveal>
-        ))}
-      </ol>
+    <Section id="method" tone="night" className="relative overflow-hidden">
+      <div aria-hidden="true" className="dot-grid-night pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+      <div className="relative">
+        <SectionHead
+          id="method-title"
+          n="02"
+          label="How we work"
+          tone="night"
+          title={["Engineering as a", <em className="text-mint">research practice.</em>]}
+          intro={<p>We treat our own systems as subjects of study. These four habits, in this order, are how we keep what we build honest.</p>}
+        />
+        <Reveal as="ol" className="relative mt-16 grid gap-px overflow-hidden rounded-[20px] bg-white/10 md:mt-20 md:grid-cols-2 lg:grid-cols-4">
+          {METHOD.map(([title, text], i) => (
+            <li key={title} {...{ className: "stagger group relative bg-night p-7 transition-colors duration-500 hover:bg-night-2 sm:p-8", style: v({ "--i": i }) }}>
+              <div className="flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-mint/50 font-display text-[16px] text-mint transition-colors duration-500 group-hover:bg-mint group-hover:text-night">
+                  {i + 1}
+                </span>
+                {i < METHOD.length - 1 && (
+                  <svg viewBox="0 0 40 12" width="40" height="12" aria-hidden="true" className="hidden text-night-dim lg:block">
+                    <path d="M0 6h36M31 1.5 36 6l-5 4.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                  </svg>
+                )}
+              </div>
+              <h3 className="mt-8 text-[18px] font-semibold tracking-[-0.015em]">{title}</h3>
+              <p className="mt-2 text-[15px] leading-[1.7] text-night-dim">{text}</p>
+            </li>
+          ))}
+        </Reveal>
+      </div>
     </Section>
   );
 }
@@ -201,7 +226,7 @@ function Directions() {
         id="directions-title"
         n="03"
         label="Research directions"
-        title="Where the work is heading."
+        title={["Where the work", <em className="text-brand">is heading.</em>]}
         intro={
           <p>
             These are directions, not results. Each grows out of the current work above, and each will take years. As the work matures, we intend
@@ -211,10 +236,11 @@ function Directions() {
       />
       <ul className="mt-16 md:mt-20">
         {DIRECTIONS.map(([title, text], i) => (
-          <Reveal as="li" key={title} delay={i * 60} className="grid gap-3 border-t border-dashed border-line-strong py-8 md:grid-cols-12 md:gap-10">
+          <Reveal as="li" key={title} delay={i * 60} className="group relative grid gap-3 border-t border-dashed border-line-strong py-8 md:grid-cols-12 md:gap-10">
+            <span aria-hidden="true" className="absolute left-0 top-[-1px] h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-x-100" />
             <div className="flex items-baseline gap-4 md:col-span-4">
-              <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full border border-accent" />
-              <h3 className="text-[18px] font-medium tracking-[-0.015em]">{title}</h3>
+              <span aria-hidden="true" className="font-mono text-[12px] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className={`${display} text-[1.5rem] leading-tight`}>{title}</h3>
             </div>
             <p className="max-w-[60ch] text-[16px] leading-[1.7] text-body md:col-span-8">{text}</p>
           </Reveal>
@@ -230,7 +256,20 @@ export default function Engineering() {
       <PageIntro
         crumb="Engineering & Research"
         label="Engineering & Research"
-        title="Research-driven engineering, grounded in real products."
+        title={
+          <>
+            Research-driven engineering, <em className="text-brand">grounded in real products.</em>
+          </>
+        }
+        visual={
+          <figure className="rounded-[22px] border border-line-strong/70 bg-paper p-5 shadow-[0_30px_60px_-40px_rgb(29_36_32/0.5)] sm:p-7">
+            <SensingViz className="h-auto w-full" />
+            <figcaption className="mt-4 border-t border-line pt-4 text-[13px] leading-relaxed text-muted">
+              An illustration of crash detection in Resku: a pothole is recognised and ignored; an impact, followed by the vehicle stopping, starts a
+              countdown the person can cancel.
+            </figcaption>
+          </figure>
+        }
         lede={
           <p>
             We build products to solve real problems and treat the engineering behind them as research. This page sets out what we work on today,
@@ -244,7 +283,7 @@ export default function Engineering() {
             ["#method", "How we work"],
             ["#directions", "Research directions"],
           ].map(([href, label]) => (
-            <a key={href} href={href} className="text-muted underline decoration-line-strong underline-offset-[6px] hover:text-ink hover:decoration-ink">
+            <a key={href} href={href} className="link-draw pb-0.5 text-muted transition-colors hover:text-ink">
               {label}
             </a>
           ))}
@@ -259,7 +298,7 @@ export default function Engineering() {
             <Label>Next</Label>
           </div>
           <div className="md:col-span-8">
-            <h2 id="next-title" className="max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.025em]">
+            <h2 id="next-title" className={`${display} max-w-[24ch] text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.12]`}>
               See where this engineering is used, or talk to us about it.
             </h2>
             <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">

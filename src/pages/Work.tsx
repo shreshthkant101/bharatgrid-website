@@ -1,8 +1,44 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { APPLICATIONS_CLOSE, APPLY_URL, BROCHURE, fellowship } from "../academy/config";
 import { company } from "../company";
 import { Layout } from "../components/Layout";
-import { Arrow, Container, External, Label, MoreLink, PageIntro, Reveal, Status } from "../components/ui";
+import { OpsViz } from "../components/Visuals";
+import { Arrow, Container, display, External, h2, Label, MoreLink, PageIntro, Reveal, Status } from "../components/ui";
+
+const v = (vars: Record<string, string | number>) => vars as CSSProperties;
+
+/** What happens after a crash, in order: the response Resku is built around. */
+const RESPONSE = [
+  ["Impact", "The phone’s sensors recognise the signature of a collision."],
+  ["At rest", "Resku waits until the vehicle has come to a stop."],
+  ["Countdown", "A short countdown the person can cancel if they are fine."],
+  ["Circle alerted", "If it isn’t cancelled, their contacts are alerted with their location."],
+];
+
+function ResponseFlow() {
+  return (
+    <figure aria-labelledby="response-caption" className="rounded-[20px] bg-resku p-6 text-white sm:p-8">
+      <figcaption id="response-caption" className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/75">
+        How Resku responds to a crash
+      </figcaption>
+      <Reveal as="ol" className="relative mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <span aria-hidden="true" className="grow-x absolute left-5 right-5 top-5 hidden h-px bg-white/35 lg:block" style={v({ "--d": "150ms" })} />
+        {RESPONSE.map(([step, text], i) => (
+          <li key={step} {...{ className: "stagger relative", style: v({ "--i": i + 1 }) }}>
+            <span className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full font-display text-[16px] ${i === RESPONSE.length - 1 ? "bg-white text-resku" : "border border-white/50 bg-resku"}`}>
+              {i + 1}
+            </span>
+            <p className="mt-4 text-[16px] font-semibold">{step}</p>
+            <p className="mt-1 text-[14.5px] leading-[1.6] text-white/80">{text}</p>
+          </li>
+        ))}
+      </Reveal>
+      <p className="mt-8 border-t border-white/20 pt-5 text-[14px] leading-relaxed text-white/80">
+        Out of signal? The alert waits on the phone and is sent as soon as signal returns.
+      </p>
+    </figure>
+  );
+}
 
 const host = company.reskuUrl.replace(/^https?:\/\//, "");
 const prose = "space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.8] text-body";
@@ -50,12 +86,15 @@ function Chapter({ n, label: name, title, children }: { n: string; label: string
       <Reveal className="md:col-span-4">
         <div className="md:sticky md:top-28">
           <p className="font-mono text-[12px] text-resku">{n}</p>
-          <h3 className="mt-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">{name}</h3>
+          <h3 className="mt-3 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink">
+            <span aria-hidden="true" className="h-px w-6 bg-resku" />
+            {name}
+          </h3>
         </div>
       </Reveal>
       <div className="md:col-span-8">
         <Reveal>
-          <p className="max-w-[26ch] text-[clamp(1.45rem,2.6vw,2.1rem)] font-medium leading-[1.2] tracking-[-0.025em]">{title}</p>
+          <p className={`${display} max-w-[24ch] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.12]`}>{title}</p>
         </Reveal>
         <div className="mt-10">{children}</div>
       </div>
@@ -78,7 +117,7 @@ function Resku() {
             <div className="mt-8">
               <Status>Personal safety · in testing ahead of public launch</Status>
             </div>
-            <h2 id="resku-title" className="mt-5 max-w-[20ch] text-[clamp(1.85rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em]">
+            <h2 id="resku-title" className={`${h2} mt-5 max-w-[20ch]`}>
               Resku: the people closest to you should know first.
             </h2>
             <p className="mt-6 max-w-[60ch] text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.75] text-body">
@@ -105,8 +144,9 @@ function Resku() {
                 cannot always make a call, and families are left waiting for a message that says they have reached.
               </p>
             </Reveal>
-            <Reveal className="mt-12 border-l-2 border-resku bg-paper-2 p-8 md:p-10">
-              <p className="text-[clamp(2.5rem,5.5vw,4rem)] font-medium leading-none tracking-[-0.04em] text-resku">1,72,890</p>
+            <Reveal className="mt-12 overflow-hidden rounded-[20px] border border-line-strong/70 bg-paper-2 p-8 md:p-10">
+              <span aria-hidden="true" className="grow-x mb-8 block h-[3px] w-24 bg-resku" />
+              <p className={`${display} text-[clamp(3rem,7vw,5.2rem)] leading-none text-resku`}>1,72,890</p>
               <p className="mt-4 max-w-md text-[17px] leading-[1.6] text-ink">people lost their lives in road accidents in India in 2023, about 474 every day.</p>
               <p className="mt-5 text-[13px] text-muted">
                 Source: Ministry of Road Transport and Highways, <cite className="not-italic">Road Accidents in India 2023</cite>.
@@ -153,6 +193,9 @@ function Resku() {
           </Chapter>
 
           <Chapter n="1.4" label="What we built" title="One app for staying close, and for the moments that matter.">
+            <Reveal className="mb-12">
+              <ResponseFlow />
+            </Reveal>
             <ul className="grid gap-10 sm:grid-cols-2">
               {FEATURES.map(([title, text], i) => (
                 <Reveal as="li" key={title} delay={(i % 2) * 80}>
@@ -203,10 +246,10 @@ function Resku() {
                 href={company.reskuUrl}
                 target="_blank"
                 rel="noopener"
-                className="group inline-flex h-12 items-center gap-2.5 bg-resku px-6 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+                className="btn bg-resku text-white before:bg-ink"
               >
                 Visit {host}
-                <External className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <External />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </Reveal>
@@ -227,7 +270,7 @@ function Business() {
           </div>
           <div className="md:col-span-8">
             <Status>Transport operations · in development</Status>
-            <h2 id="resku-business-title" className="mt-5 max-w-[22ch] text-[clamp(1.85rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em]">
+            <h2 id="resku-business-title" className={`${h2} mt-5 max-w-[20ch]`}>
               Resku Business: one system for running a transport operation.
             </h2>
             <div className="mt-6 max-w-[60ch] space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.75] text-body">
@@ -246,7 +289,15 @@ function Business() {
             </div>
           </div>
         </Reveal>
-        <ul className="mt-16 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-20 md:pl-[calc(33.333%+0.833rem)]">
+        <Reveal className="mt-14 md:ml-[calc(33.333%+0.833rem)] md:mt-16">
+          <figure className="max-w-[560px] rounded-[20px] border border-line-strong/70 bg-paper p-4 sm:p-5">
+            <OpsViz className="h-auto w-full" />
+            <figcaption className="mt-3 px-1 text-[13px] leading-relaxed text-muted">
+              An illustration: every change is checked against the person’s role and recorded. A role that isn’t allowed to make a change is refused.
+            </figcaption>
+          </figure>
+        </Reveal>
+        <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-16 md:pl-[calc(33.333%+0.833rem)]">
           {BUSINESS.map(([title, text], i) => (
             <Reveal as="li" key={title} delay={(i % 2) * 80} className="border-t border-line-strong pt-5">
               <p className="text-[17px] font-medium tracking-[-0.01em]">{title}</p>
@@ -270,51 +321,54 @@ function Business() {
 
 function Academy() {
   return (
-    <section id="academy" aria-labelledby="academy-title" className="bg-ac-forest py-24 text-white md:py-32">
+    <section id="academy" aria-labelledby="academy-title" className="relative overflow-hidden bg-brand py-24 text-white md:py-32">
       <Container>
         <Reveal className="grid gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
-            <p className="flex items-baseline gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-ac-sage">
-              <span className="font-mono font-normal tracking-normal">03</span>Initiative
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-sage">
+              <span className="font-mono font-normal tracking-normal text-mint">03</span>
+              <span aria-hidden="true" className="h-px w-6 bg-white/30" />
+              Initiative
             </p>
           </div>
           <div className="md:col-span-8">
-            <p className="inline-flex items-center gap-2 text-[12px] font-medium text-ac-sage">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-saffron" />
+            <p className="inline-flex items-center gap-2 text-[12px] font-medium text-sage">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
               <span data-closes={APPLICATIONS_CLOSE.toISOString()} data-closed="Talent development · applications for 2027 have closed">
                 Talent development · applications open until {fellowship.closes}
               </span>
             </p>
-            <h2 id="academy-title" className="mt-5 max-w-[22ch] text-[clamp(1.85rem,3.6vw,3rem)] font-medium leading-[1.08] tracking-[-0.03em]">
+            <h2 id="academy-title" className={`${h2} mt-5 max-w-[20ch]`}>
               BharatGrid Academy: how we find and develop people.
             </h2>
-            <div className="mt-6 max-w-[60ch] space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.75] text-white/80">
+            <div className="mt-6 max-w-[60ch] space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.75] text-sage">
               <p>
                 BharatGrid Academy is our professional training and talent development initiative. It trains people properly, puts that training to
                 work on real business, and brings them into the company.
               </p>
               <p>
-                Its first programme, {fellowship.name}, is 24 weeks for ten members: 12 weeks of intensive professional training, then 12 weeks of
-                real marketing and sales work inside BharatGrid, designed to lead to full-time roles for members who successfully complete it.
-                Selection is by interview, with no CV required. The cohort begins on {fellowship.begins}.
+                Its first programme, {fellowship.name}, runs for six months from {fellowship.begins}. It starts with three months of free evening
+                classes in Mohali, Monday to Friday, 6–8 PM. Members who perform well move on to a three-month paid internship in marketing or sales,
+                and members who perform well in the internship are offered full-time roles. Ten members are selected by interview, with no CV
+                required.
               </p>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <a href="/academy" className="group inline-flex h-12 items-center gap-3 bg-white px-6 text-[15px] font-medium text-ac-forest transition-colors hover:bg-ac-sage">
-                Explore the Fellowship
-                <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              <a href="/academy" className="btn btn-light">
+                Explore the programme
+                <Arrow />
               </a>
               <a
                 href={APPLY_URL}
                 target="_blank"
                 rel="noopener"
                 data-hide-after={APPLICATIONS_CLOSE.toISOString()}
-                className="inline-flex items-center gap-1.5 text-[15px] font-medium text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white"
+                className="btn btn-outline-light"
               >
                 Apply <External />
                 <span className="sr-only"> (opens the application form in a new tab)</span>
               </a>
-              <a href={BROCHURE.href} download={BROCHURE.file} className="text-[15px] text-white/80 underline decoration-white/30 underline-offset-[6px] hover:text-white">
+              <a href={BROCHURE.href} download={BROCHURE.file} className="text-[15px] text-sage underline decoration-white/30 underline-offset-[6px] hover:text-white">
                 Brochure ({BROCHURE.size})
               </a>
             </div>
@@ -331,7 +385,11 @@ export default function Work() {
       <PageIntro
         crumb="Our Work"
         label="Our Work"
-        title="Products where our engineering meets real use."
+        title={
+          <>
+            Products where our engineering <em className="text-brand">meets real use.</em>
+          </>
+        }
         lede={
           <p>
             Each product is built to stand on its own, and each one adds to what BharatGrid can do next. They are where we begin, not the limit of
@@ -345,7 +403,7 @@ export default function Work() {
             ["#resku-business", "Resku Business"],
             ["#academy", "BharatGrid Academy"],
           ].map(([href, text]) => (
-            <a key={href} href={href} className="text-muted underline decoration-line-strong underline-offset-[6px] hover:text-ink hover:decoration-ink">
+            <a key={href} href={href} className="link-draw pb-0.5 text-muted transition-colors hover:text-ink">
               {text}
             </a>
           ))}
@@ -360,7 +418,7 @@ export default function Work() {
             <Label>Next</Label>
           </div>
           <div className="md:col-span-8">
-            <h2 id="work-next-title" className="max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.025em]">
+            <h2 id="work-next-title" className={`${display} max-w-[24ch] text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.12]`}>
               Read about the engineering behind these products, or get in touch.
             </h2>
             <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">

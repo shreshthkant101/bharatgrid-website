@@ -21,7 +21,8 @@ for (const p of pages) {
   for (const marker of ["<!--head-->", "<!--app-->"]) {
     if (!html.includes(marker)) throw new Error(`${p.file} is missing the ${marker} marker`);
   }
-  const preloads = p.page === "academy" ? `${playfair}\n    ${inter}` : inter;
+  // Every page's first heading is set in Playfair Display, and its text in Inter.
+  const preloads = `${playfair}\n    ${inter}`;
   html = html.replace("<!--head-->", `${preloads}\n    ${p.head}`).replace("<!--app-->", p.html());
 
   // /academy's React bundle hydrates the Apply buttons; let the fonts its first screen needs arrive first.
