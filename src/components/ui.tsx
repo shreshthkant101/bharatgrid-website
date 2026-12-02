@@ -90,7 +90,7 @@ export function Label({ children, n, tone = "muted", className = "" }: { childre
 }
 
 export const display = "font-display font-normal tracking-[-0.015em]";
-export const h2 = `${display} text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.05]`;
+export const h2 = `${display} text-[clamp(1.95rem,4.4vw,3.6rem)] leading-[1.06]`;
 
 /** A section opening: label, heading (its lines rise in) and an optional introduction. */
 export function SectionHead({
@@ -145,7 +145,7 @@ const TONES = {
 
 export function Section({ id, children, tone = "paper", className = "" }: { id: string; children: ReactNode; tone?: keyof typeof TONES; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${TONES[tone]} py-20 md:py-28 lg:py-32 ${className}`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={`${TONES[tone]} py-16 md:py-28 lg:py-32 ${className}`}>
       <Container>{children}</Container>
     </section>
   );
@@ -168,7 +168,7 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-line pb-16 pt-10 md:pb-24 md:pt-14">
+    <header className="relative overflow-hidden border-b border-line pb-12 pt-8 md:pb-24 md:pt-14">
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
       <Container className="relative">
         <nav aria-label="Breadcrumb">
@@ -186,11 +186,11 @@ export function PageIntro({
             </li>
           </ol>
         </nav>
-        <div className={`mt-12 grid gap-12 md:mt-16 ${visual ? "lg:grid-cols-12 lg:items-center lg:gap-10" : ""}`}>
+        <div className={`mt-9 grid gap-10 md:mt-16 ${visual ? "lg:grid-cols-12 lg:items-center lg:gap-10" : ""}`}>
           <div className={visual ? "lg:col-span-7" : ""}>
             <Label tone="brand">{label}</Label>
-            <h1 className={`${display} mt-6 max-w-[17ch] text-[clamp(2.6rem,6vw,5rem)] leading-[1.03]`}>{title}</h1>
-            <div className="enter mt-8 max-w-[58ch] text-[clamp(1.08rem,1.5vw,1.25rem)] leading-[1.65] text-body" style={{ "--d": "100ms" } as CSSProperties}>
+            <h1 className={`${display} mt-5 max-w-[17ch] text-[clamp(2.35rem,6vw,5rem)] leading-[1.04]`}>{title}</h1>
+            <div className="enter mt-6 max-w-[58ch] text-[clamp(1.04rem,1.5vw,1.25rem)] leading-[1.65] text-body md:mt-8" style={{ "--d": "100ms" } as CSSProperties}>
               {lede}
             </div>
             {children}
@@ -257,6 +257,16 @@ export function External({ className = "" }: { className?: string }) {
     <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" className={`arrow arrow-ne shrink-0 ${className}`}>
       <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" strokeWidth="1.5" />
     </svg>
+  );
+}
+
+/** Under a list that becomes a swipeable row on phones. */
+export function SwipeHint({ count, tone = "paper" }: { count: number; tone?: "paper" | "night" }) {
+  return (
+    <p aria-hidden="true" className={`mt-4 flex items-center gap-2 text-[12.5px] md:hidden ${tone === "night" ? "text-night-dim" : "text-muted"}`}>
+      Swipe to see all {count}
+      <Arrow />
+    </p>
   );
 }
 

@@ -6,7 +6,7 @@ import { Diagram } from "../components/Diagram";
 import { Layout } from "../components/Layout";
 import { AREA_VISUALS, SignalGrid } from "../components/Visuals";
 import { IMAGES, imgUrl, srcSet, type Img } from "../images";
-import { Arrow, Container, display, External, h2, Label, Lines, MoreLink, Reveal, Section, SectionHead, Status } from "../components/ui";
+import { Arrow, Container, display, External, h2, Label, Lines, MoreLink, Reveal, Section, SectionHead, Status, SwipeHint } from "../components/ui";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -39,8 +39,8 @@ function Hero() {
               </a>
             </div>
           </div>
-          <div className="enter -mx-4 lg:col-span-5 lg:mx-0" style={v({ "--d": "250ms" })}>
-            <SignalGrid className="h-auto w-full xl:scale-110" />
+          <div className="enter -mx-5 h-[230px] overflow-hidden sm:h-auto lg:col-span-5 lg:mx-0 lg:overflow-visible" style={v({ "--d": "250ms" })}>
+            <SignalGrid className="h-auto w-full origin-center -translate-y-[16%] scale-[1.45] sm:translate-y-0 sm:scale-100 xl:scale-110" />
           </div>
         </Container>
       </div>
@@ -108,7 +108,8 @@ function Direction() {
         }
       />
       {/* a timeline: solid where the work exists, dashed where it is direction */}
-      <Reveal as="ol" className="relative mt-16 grid gap-10 md:mt-24 md:grid-cols-3 md:gap-8">
+      <Reveal as="ol" className="relative mt-12 grid gap-9 pl-9 md:mt-24 md:grid-cols-3 md:gap-8 md:pl-0">
+        <span aria-hidden="true" className="absolute bottom-10 left-[7px] top-2 w-px bg-[linear-gradient(to_bottom,var(--color-ink)_66%,transparent_66%)] md:hidden" />
         <span aria-hidden="true" className="grow-x absolute left-0 top-[7px] hidden h-px w-2/3 bg-ink md:block" />
         <span
           aria-hidden="true"
@@ -119,11 +120,11 @@ function Direction() {
           <li key={s.when} {...{ className: "stagger relative", style: v({ "--i": i * 2 }) }}>
             <span
               aria-hidden="true"
-              className={`relative z-10 block h-[15px] w-[15px] rounded-full ${
+              className={`absolute -left-9 top-1 z-10 block h-[15px] w-[15px] rounded-full md:relative md:left-0 md:top-0 ${
                 i === 0 ? "bg-brand" : i === 1 ? "border-2 border-brand bg-paper" : "border-2 border-dashed border-accent bg-paper"
               }`}
             />
-            <p className={`mt-6 font-mono text-[12px] uppercase tracking-[0.14em] ${i === 2 ? "text-accent-ink" : "text-brand"}`}>{s.when}</p>
+            <p className={`font-mono text-[12px] uppercase tracking-[0.14em] md:mt-6 ${i === 2 ? "text-accent-ink" : "text-brand"}`}>{s.when}</p>
             <p className="mt-3 max-w-[36ch] text-[16px] leading-[1.7] text-body">{s.text}</p>
           </li>
         ))}
@@ -174,7 +175,7 @@ function Engineering() {
         title={["Engineering grounded in", <em className="text-brand">problems we are already solving.</em>]}
         intro={<p>Each area below begins with work that exists in our products today. That is where our research questions come from.</p>}
       />
-      <ul className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2">
+      <ul className="m-rail mt-12 grid gap-5 md:mt-20 md:grid-cols-2">
         {AREAS.map((a, i) => {
           const Visual = AREA_VISUALS[a.id];
           return (
@@ -199,7 +200,8 @@ function Engineering() {
           );
         })}
       </ul>
-      <Reveal className="mt-14">
+      <SwipeHint count={AREAS.length} />
+      <Reveal className="mt-10 md:mt-14">
         <MoreLink href="/engineering">Engineering &amp; Research</MoreLink>
       </Reveal>
     </Section>
@@ -331,7 +333,7 @@ function Principles() {
   return (
     <Section id="principles" tone="paper-2">
       <SectionHead id="principles-title" n="05" label="How we work" title={["Principles we", <em className="text-brand">hold ourselves to.</em>]} />
-      <ul className="mt-16 grid gap-px overflow-hidden rounded-[20px] border border-line-strong/70 bg-line-strong/70 md:mt-20 md:grid-cols-2">
+      <ul className="m-rail m-rail-cards mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line-strong/70 bg-line-strong/70 md:mt-20 md:grid-cols-2">
         {PRINCIPLES.map(([title, text], i) => (
           <Reveal as="li" key={title} delay={(i % 2) * 90} className="group bg-paper p-7 transition-colors duration-500 hover:bg-sage sm:p-10">
             <span className={`${display} block text-[3.2rem] leading-none text-brand/25 transition-colors duration-500 group-hover:text-brand`}>{String(i + 1).padStart(2, "0")}</span>
@@ -340,7 +342,8 @@ function Principles() {
           </Reveal>
         ))}
       </ul>
-      <Reveal className="mt-14">
+      <SwipeHint count={PRINCIPLES.length} />
+      <Reveal className="mt-10 md:mt-14">
         <MoreLink href="/about">About BharatGrid</MoreLink>
       </Reveal>
     </Section>

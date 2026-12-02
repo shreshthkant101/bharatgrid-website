@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Layout } from "../components/Layout";
 import { AREA_VISUALS, SensingViz } from "../components/Visuals";
-import { Container, display, Label, MoreLink, PageIntro, Reveal, Section, SectionHead } from "../components/ui";
+import { Container, display, Label, MoreLink, PageIntro, Reveal, Section, SectionHead, SwipeHint } from "../components/ui";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -10,7 +10,7 @@ const prose = "space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.8] text
 function Area({ id, n, title, where, children, points }: { id: string; n: string; title: string; where: string; children: ReactNode; points: string[] }) {
   const Visual = AREA_VISUALS[id as keyof typeof AREA_VISUALS];
   return (
-    <article id={id} aria-labelledby={`${id}-title`} className="grid gap-8 border-t border-line-strong py-16 md:grid-cols-12 md:gap-10 md:py-20">
+    <article id={id} aria-labelledby={`${id}-title`} className="grid gap-7 border-t border-line-strong py-12 md:grid-cols-12 md:gap-10 md:py-20">
       <Reveal className="md:col-span-5 lg:col-span-4">
         <div className="md:sticky md:top-28">
           <p className="font-mono text-[12px] text-accent-ink">{n}</p>
@@ -188,7 +188,7 @@ function Method() {
           title={["Engineering as a", <em className="text-mint">research practice.</em>]}
           intro={<p>We treat our own systems as subjects of study. These four habits, in this order, are how we keep what we build honest.</p>}
         />
-        <Reveal as="ol" className="relative mt-16 grid gap-px overflow-hidden rounded-[20px] bg-white/10 md:mt-20 md:grid-cols-2 lg:grid-cols-4">
+        <Reveal as="ol" className="m-rail m-rail-cards m-rail-night relative mt-12 grid gap-px overflow-hidden rounded-[20px] bg-white/10 md:mt-20 md:grid-cols-2 lg:grid-cols-4">
           {METHOD.map(([title, text], i) => (
             <li key={title} {...{ className: "stagger group relative bg-night p-7 transition-colors duration-500 hover:bg-night-2 sm:p-8", style: v({ "--i": i }) }}>
               <div className="flex items-center justify-between">
@@ -206,6 +206,7 @@ function Method() {
             </li>
           ))}
         </Reveal>
+        <SwipeHint count={METHOD.length} tone="night" />
       </div>
     </Section>
   );
@@ -277,7 +278,7 @@ export default function Engineering() {
           </p>
         }
       >
-        <nav aria-label="On this page" className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[14px]">
+        <nav aria-label="On this page" className="chips mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[14px] md:mt-12">
           {[
             ["#current", "Current work"],
             ["#method", "How we work"],

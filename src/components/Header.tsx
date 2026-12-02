@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { NAV, type Page } from "../company";
+import { company, enquiry, NAV, telHref, type Page } from "../company";
 import { Container, Logo } from "./ui";
 
 /** Markup only: the menu toggle and the scrolled border are added by src/site/client.ts on every page.
@@ -8,8 +8,10 @@ export function Header({ page = "home", action }: { page?: Page; action?: ReactN
   return (
     <header
       data-header=""
-      className="group sticky top-0 z-50 border-b border-transparent bg-paper/85 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 data-[open]:border-line data-[scrolled]:border-line"
+      className="group sticky top-0 z-50 border-b border-transparent transition-colors duration-300 data-[open]:border-line data-[scrolled]:border-line"
     >
+      {/* the frosted background sits on its own layer: a blur on the header itself would trap the fixed phone menu inside it */}
+      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-paper/85 backdrop-blur-xl backdrop-saturate-150 group-data-[open]:bg-paper" />
       <Container className="flex h-[64px] items-center justify-between md:h-[72px]">
         <a href="/" aria-label="BharatGrid Systems home" aria-current={page === "home" ? "page" : undefined} className="shrink-0">
           <Logo />
@@ -52,9 +54,14 @@ export function Header({ page = "home", action }: { page?: Page; action?: ReactN
       {/* reading progress, where the browser can draw it from scroll alone (index.css) */}
       <span aria-hidden="true" className="scroll-progress absolute inset-x-0 -bottom-px h-[2px] bg-brand" />
 
-      <nav id="mobile-nav" aria-label="Menu" hidden className="border-t border-line bg-paper lg:hidden">
-        <Container>
-          <ul className="pb-8 pt-2">
+      <nav
+        id="mobile-nav"
+        aria-label="Menu"
+        hidden
+        className="fixed inset-x-0 bottom-0 top-[64px] overflow-y-auto overscroll-contain border-t border-line bg-paper md:top-[72px] lg:hidden"
+      >
+        <Container className="flex min-h-full flex-col pb-[max(2rem,env(safe-area-inset-bottom))]">
+          <ul className="pt-2">
             {NAV.map((item, i) => (
               <li key={item.href} className="border-b border-line last:border-b-0">
                 <a
@@ -70,6 +77,21 @@ export function Header({ page = "home", action }: { page?: Page; action?: ReactN
               </li>
             ))}
           </ul>
+          <div className="mt-auto pt-10">
+            <a href={enquiry.project} className="btn btn-primary w-full">
+              Request a project
+            </a>
+            <div className="mt-6 grid grid-cols-[1fr_auto] gap-5 border-t border-line pt-6 text-[14px]">
+              <a href={`mailto:${company.adminEmail}`} className="text-body">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Email</span>
+                <span className="mt-1 block text-ink">{company.adminEmail}</span>
+              </a>
+              <a href={telHref} className="text-body">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Call</span>
+                <span className="mt-1 block text-ink">{company.phone}</span>
+              </a>
+            </div>
+          </div>
         </Container>
       </nav>
     </header>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { academy } from "../academy/config";
 import { company, enquiry, telHref } from "../company";
 import { Layout } from "../components/Layout";
-import { Arrow, Container, display, h2, Label, MoreLink, PageIntro, Reveal, Section, SectionHead } from "../components/ui";
+import { Arrow, Container, display, h2, Label, MoreLink, PageIntro, Reveal, Section, SectionHead, SwipeHint } from "../components/ui";
 
 const prose = "space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.8] text-body";
 const inline = "text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink";
@@ -220,7 +220,7 @@ export default function About() {
 
       <Section id="principles">
         <SectionHead id="principles-title" n="03" label="How we work" title={["Principles we", <em className="text-brand">hold ourselves to.</em>]} />
-        <ul className="mt-16 grid gap-px overflow-hidden rounded-[20px] border border-line-strong/70 bg-line-strong/70 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="m-rail m-rail-cards mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line-strong/70 bg-line-strong/70 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
           {PRINCIPLES.map(([title, text], i) => (
             <Reveal as="li" key={title} delay={(i % 3) * 90} className="group bg-paper p-7 transition-colors duration-500 hover:bg-sage sm:p-9">
               <span className={`${display} block text-[2.8rem] leading-none text-brand/25 transition-colors duration-500 group-hover:text-brand`}>{String(i + 1).padStart(2, "0")}</span>
@@ -238,6 +238,7 @@ export default function About() {
             </a>
           </Reveal>
         </ul>
+        <SwipeHint count={PRINCIPLES.length + 1} />
       </Section>
 
       <Essay id="people" n="04" label="People" title="We would rather develop people than only hire them." tone="paper-2">

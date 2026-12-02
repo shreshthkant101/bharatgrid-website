@@ -528,3 +528,82 @@ details.qa[open] .qa-icon {
     animation: none !important;
   }
 }
+
+/* ------------------------------------------------------------------ phones */
+
+:root {
+  --gutter: 20px;
+}
+@media (min-width: 640px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+/* On phones, a list of cards becomes a row you swipe through, edge to edge, instead of a long column. */
+@media (max-width: 767px) {
+  .m-rail {
+    display: flex !important;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .m-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .m-rail > * {
+    flex: 0 0 min(84%, 340px);
+    scroll-snap-align: start;
+  }
+  /* grids drawn with hairline gaps become separate rounded cards */
+  .m-rail.m-rail-cards {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    overflow-y: visible;
+  }
+  .m-rail.m-rail-cards > * {
+    border: 1px solid var(--color-line-strong);
+    border-radius: 20px;
+  }
+  .m-rail.m-rail-night > * {
+    border-color: rgb(255 255 255 / 0.12);
+  }
+}
+
+/* only on html: hiding overflow on body would make it the scroll container and unstick the header */
+html.menu-open {
+  overflow: hidden;
+}
+
+/* In-page section links: tappable chips in one swipeable row on phones, plain links above. */
+@media (max-width: 767px) {
+  .chips {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chips > a {
+    flex: none;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    background-image: none;
+  }
+}

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { company, enquiry, telHref } from "../company";
-import { Arrow, Container, display, h2, Label, Lines, MoreLink, Reveal } from "./ui";
+import { Arrow, Container, display, h2, Label, Lines, MoreLink, Reveal, SwipeHint } from "./ui";
 
 /* Contract and B2B engineering for other companies. No client is named and no client work is shown:
  * that is the policy the section states. Everything offered here is something the team already builds. */
@@ -76,7 +76,7 @@ function Contactline({ tone = "paper" }: { tone?: "paper" | "night" }) {
 /** The full section: what we take on, how we engage, how a project runs, confidentiality, and the enquiry buttons. */
 export function ContractEngineering({ n = "04" }: { n?: string }) {
   return (
-    <section id="contract" aria-labelledby="contract-title" className="border-t border-line bg-paper py-20 md:py-28 lg:py-32">
+    <section id="contract" aria-labelledby="contract-title" className="border-t border-line bg-paper py-16 md:py-28 lg:py-32">
       <Container>
         <div className="grid gap-6 md:grid-cols-12 md:gap-10">
           <Reveal className="md:col-span-4 md:pt-4">
@@ -102,7 +102,7 @@ export function ContractEngineering({ n = "04" }: { n?: string }) {
         </div>
 
         {/* what we take on */}
-        <Reveal as="ul" className="mt-16 grid gap-px overflow-hidden rounded-[20px] border border-line-strong/70 bg-line-strong/70 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
+        <Reveal as="ul" className="m-rail m-rail-cards mt-12 grid gap-px overflow-hidden rounded-[20px] border border-line-strong/70 bg-line-strong/70 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
           {CAPABILITIES.map(([title, text], i) => (
             <li key={title} {...{ className: "stagger group bg-paper p-7 transition-colors duration-500 hover:bg-sage sm:p-8", style: v({ "--i": i }) }}>
               <span className="font-mono text-[12px] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
@@ -111,9 +111,10 @@ export function ContractEngineering({ n = "04" }: { n?: string }) {
             </li>
           ))}
         </Reveal>
+        <SwipeHint count={CAPABILITIES.length} />
 
         {/* how we engage */}
-        <div className="mt-16 grid gap-5 md:mt-20 md:grid-cols-2">
+        <div className="m-rail mt-12 grid gap-5 md:mt-20 md:grid-cols-2">
           {MODELS.map((m, i) => (
             <Reveal key={m.name} delay={i * 100} className="flex flex-col rounded-[20px] bg-night p-7 text-paper sm:p-9">
               <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-mint">Way of working {i + 1}</p>
@@ -123,6 +124,7 @@ export function ContractEngineering({ n = "04" }: { n?: string }) {
             </Reveal>
           ))}
         </div>
+        <SwipeHint count={MODELS.length} />
 
         {/* how a project runs */}
         <div className="mt-16 md:mt-24">
@@ -174,7 +176,7 @@ export function ContractEngineering({ n = "04" }: { n?: string }) {
 /** A shorter version for the home page, pointing to the full section on /ventures. */
 export function ContractTeaser() {
   return (
-    <section id="for-business" aria-labelledby="for-business-title" className="relative overflow-hidden bg-night py-20 text-paper md:py-28">
+    <section id="for-business" aria-labelledby="for-business-title" className="relative overflow-hidden bg-night py-16 text-paper md:py-28">
       <div aria-hidden="true" className="dot-grid-night pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <Container className="relative grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">

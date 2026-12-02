@@ -24,6 +24,8 @@ function header() {
     button.setAttribute("aria-expanded", String(open));
     button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menu.hidden = !open;
+    // the page behind the full-screen menu stays still
+    document.documentElement.classList.toggle("menu-open", open);
   };
   button.addEventListener("click", () => setOpen(!el.hasAttribute("data-open")));
   menu.addEventListener("click", (e) => (e.target as HTMLElement).closest("a") && setOpen(false));

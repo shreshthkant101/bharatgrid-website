@@ -5,7 +5,7 @@ import { Layout } from "../components/Layout";
 import { ContractEngineering } from "../components/Contract";
 import { OpsViz } from "../components/Visuals";
 import { IMAGES } from "../images";
-import { Arrow, Container, display, External, h2, Label, MoreLink, PageIntro, Photo, Reveal, Status } from "../components/ui";
+import { Arrow, Container, display, External, h2, Label, MoreLink, PageIntro, Photo, Reveal, Status, SwipeHint } from "../components/ui";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -84,7 +84,7 @@ const mobileLabel =
 
 function Chapter({ n, label: name, title, children }: { n: string; label: string; title: string; children: ReactNode }) {
   return (
-    <article className="grid gap-8 border-t border-line py-16 md:grid-cols-12 md:gap-10 md:py-24">
+    <article className="grid grid-cols-[minmax(0,1fr)] gap-6 border-t border-line py-12 md:grid-cols-12 md:gap-10 md:py-24">
       <Reveal className="md:col-span-4">
         <div className="md:sticky md:top-28">
           <p className="font-mono text-[12px] text-resku">{n}</p>
@@ -213,7 +213,7 @@ function Portfolio() {
 
 function Resku() {
   return (
-    <section id="resku" aria-labelledby="resku-title" className="py-24 md:py-32">
+    <section id="resku" aria-labelledby="resku-title" className="py-16 md:py-32">
       <Container>
         <div className="grid gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
@@ -319,15 +319,16 @@ function Resku() {
             <Reveal className="mb-12">
               <ResponseFlow />
             </Reveal>
-            <ul className="grid gap-10 sm:grid-cols-2">
+            <ul className="m-rail m-rail-cards grid gap-10 sm:grid-cols-2">
               {FEATURES.map(([title, text], i) => (
-                <Reveal as="li" key={title} delay={(i % 2) * 80}>
+                <Reveal as="li" key={title} delay={(i % 2) * 80} className="max-md:bg-paper max-md:p-6">
                   <span aria-hidden="true" className="block h-[2px] w-8 bg-resku" />
                   <p className="mt-5 text-[18px] font-medium tracking-[-0.015em]">{title}</p>
                   <p className="mt-2 text-[15.5px] leading-[1.7] text-body">{text}</p>
                 </Reveal>
               ))}
             </ul>
+            <SwipeHint count={FEATURES.length} />
           </Chapter>
 
           <WomensSafety />
@@ -387,7 +388,7 @@ function Resku() {
 
 function Business() {
   return (
-    <section id="veyl" aria-labelledby="veyl-title" className="relative border-t border-line bg-paper-2 py-24 md:py-32">
+    <section id="veyl" aria-labelledby="veyl-title" className="relative border-t border-line bg-paper-2 py-16 md:py-32">
       {/* old links to /work#resku-business land here */}
       <span id="resku-business" aria-hidden="true" className="absolute top-0" />
       <Container>
@@ -437,14 +438,15 @@ function Business() {
             </figure>
           </Reveal>
         </div>
-        <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-16 md:pl-[calc(33.333%+0.833rem)]">
+        <ul className="m-rail m-rail-cards mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-16 md:pl-[calc(33.333%+0.833rem)]">
           {BUSINESS.map(([title, text], i) => (
-            <Reveal as="li" key={title} delay={(i % 2) * 80} className="border-t border-line-strong pt-5">
+            <Reveal as="li" key={title} delay={(i % 2) * 80} className="border-t border-line-strong pt-5 max-md:bg-paper max-md:p-6">
               <p className="text-[17px] font-medium tracking-[-0.01em]">{title}</p>
               <p className="mt-2 text-[15.5px] leading-[1.7] text-body">{text}</p>
             </Reveal>
           ))}
         </ul>
+        <SwipeHint count={BUSINESS.length} />
         <Reveal className="mt-14 md:pl-[calc(33.333%+0.833rem)]">
           <p className="max-w-[58ch] text-[15.5px] leading-[1.7] text-body">
             Businesses that would like to hear when VEYL is available to them can write to{" "}
@@ -520,7 +522,7 @@ export default function Ventures() {
           </p>
         }
       >
-        <nav aria-label="On this page" className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[14px]">
+        <nav aria-label="On this page" className="chips mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[14px] md:mt-12">
           {[
             ["#resku", "Resku"],
             ["#veyl", "VEYL"],
