@@ -237,7 +237,7 @@ export function Photo({
       {(caption || img.credit) && (
         <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[12.5px] leading-relaxed text-muted">
           {caption && <span className="max-w-[60ch] text-body">{caption}</span>}
-          {img.credit && <span>Photo: {img.credit}, {img.source === "pexels" ? "Pexels" : "Unsplash"}</span>}
+          {img.credit && <span>Photo: {img.credit}, {img.library ?? (img.source === "pexels" ? "Pexels" : "Unsplash")}</span>}
         </figcaption>
       )}
     </figure>

@@ -1,13 +1,19 @@
 // Stock photographs use Unsplash or Pexels; supplied assets are served locally.
 // These are illustrative scenes, not photographs of our team, office, classes or members.
-export type Img = { id: string; alt: string; credit?: string; position?: string; source?: "pexels" | "local" };
+export type Img = { id: string; alt: string; credit?: string; position?: string; source?: "pexels" | "local"; set?: [string, number][]; library?: "Pexels" | "Unsplash" };
 
 export const IMAGES = {
+  // from Pexels (photo 14124346), served from this site so no third-party cookie comes with it
   familyTrip: {
-    id: "14124346",
-    source: "pexels",
+    id: "/images/resku-family-car-1600.jpg",
+    source: "local",
+    set: [
+      ["/images/resku-family-car-800.jpg", 800],
+      ["/images/resku-family-car-1600.jpg", 1600],
+    ],
     alt: "An Indian mother and father smiling with their child at a parked car",
     credit: "Patel Ankit",
+    library: "Pexels",
     position: "50% 25%",
   },
   cabPassenger: {
@@ -35,4 +41,5 @@ export function imgUrl(img: Img, w: number) {
   if (img.source === "pexels") return `https://images.pexels.com/photos/${img.id}/pexels-photo-${img.id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
   return `https://images.unsplash.com/${img.id}?auto=format&fit=crop&w=${w}&q=72`;
 }
-export const srcSet = (img: Img) => img.source === "local" ? undefined : WIDTHS.map((w) => `${imgUrl(img, w)} ${w}w`).join(", ");
+export const srcSet = (img: Img) =>
+  img.source === "local" ? img.set?.map(([src, w]) => `${src} ${w}w`).join(", ") : WIDTHS.map((w) => `${imgUrl(img, w)} ${w}w`).join(", ");

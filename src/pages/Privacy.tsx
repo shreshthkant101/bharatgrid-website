@@ -97,8 +97,8 @@ export default function Privacy() {
               pages and to protect it from attacks.
             </p>
             <p>
-              Some photographs on this website are delivered by Unsplash’s image service (images.unsplash.com) and Pexels (images.pexels.com).
-              These services receive technical information, such as your IP address, in order to send the images to your browser.
+              Some photographs on this website are delivered by Unsplash’s image service (images.unsplash.com).
+              This service receives technical information, such as your IP address, in order to send the images to your browser.
             </p>
           </Part>
 
