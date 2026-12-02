@@ -130,7 +130,7 @@ function Current() {
           id="operations"
           n="1.4"
           title="Operations platforms and assistive AI"
-          where="In Resku Business"
+          where="In VEYL"
           points={[
             "Every change made through typed, validated commands, and recorded",
             "Access controlled by role, enforced in the database as well as the application",
@@ -139,7 +139,7 @@ function Current() {
           ]}
         >
           <p>
-            Resku Business is an operations platform for passenger transport operators. At its core, every change, whether a person makes it or
+            VEYL is an operations platform for businesses, built first for passenger transport operators. At its core, every change, whether a person makes it or
             software does, passes through typed, validated commands and is recorded. Permissions are enforced in the database as well as in the
             application.
           </p>
@@ -154,7 +154,7 @@ function Current() {
           id="languages"
           n="1.5"
           title="Language and access"
-          where="In Resku and Resku Business"
+          where="In Resku and VEYL"
           points={["Resku available in seven languages", "Notifications delivered in each recipient’s own language", "Plain descriptions in place of opaque scores"]}
         >
           <p>
@@ -302,7 +302,7 @@ export default function Engineering() {
               See where this engineering is used, or talk to us about it.
             </h2>
             <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
-              <MoreLink href="/work">Our work</MoreLink>
+              <MoreLink href="/ventures">Our ventures</MoreLink>
               <MoreLink href="/contact">Contact</MoreLink>
             </div>
           </div>

@@ -60,8 +60,8 @@ previews, and long-cache headers on hashed assets.
 |---|---|
 | `/` | Identity first: what BharatGrid is, why it exists, how the work connects, then products as evidence |
 | `/about` | Mission, intent (clearly marked as direction), principles, people, company facts, common questions (entity disambiguation) |
-| `/engineering` | Current engineering (grounded in Resku and Resku Business), method, research directions labelled as directions |
-| `/work` | Resku case study (moved from home), Resku Business, BharatGrid Academy |
+| `/engineering` | Current engineering (grounded in Resku and VEYL), method, research directions labelled as directions |
+| `/ventures` (was `/work`, 301) | Ventures: Resku case study and VEYL (formerly Resku Business), contract and B2B engineering, BharatGrid Academy |
 | `/academy` | **Content and funnel unchanged.** New shared header and footer, faster first paint, structured-data links |
 | `/contact` | Enquiry routes, registered office, grievance contact |
 | `404` | A real not-found page (noindex), served with a 404 status |

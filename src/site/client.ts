@@ -1,7 +1,6 @@
 // The corporate pages' only script (their HTML is prerendered and ships no React): the fonts, the stylesheet,
 // the mobile menu, the header's scrolled border, scroll reveals, pausing illustrations while off screen, links
-// from the old one-page site, closing-date text, and analytics (analytics.ts). /academy loads it too, beside
-// its React app.
+// from the old one-page site and analytics (analytics.ts). /academy uses the same static-page behaviour.
 import "@fontsource-variable/inter";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
@@ -78,28 +77,15 @@ function animateWhenVisible() {
 /** The old site was one page; its section links now live on their own pages. */
 function legacyAnchors() {
   if (location.pathname !== "/") return;
-  const moved: Record<string, string> = { "#about": "/about", "#businesses": "/work", "#contact": "/contact" };
+  const moved: Record<string, string> = { "#about": "/about", "#businesses": "/ventures", "#contact": "/contact" };
   const to = moved[location.hash];
   if (to && !document.getElementById(location.hash.slice(1))) location.replace(to);
-}
-
-/** Static pages after a deadline: data-closes (ISO time) swaps text for data-closed; data-hide-after hides
- *  the element (an Apply link). /academy's own React app handles its buttons the same way. */
-function deadlines() {
-  const past = (iso?: string) => !!iso && Date.now() >= Date.parse(iso);
-  document.querySelectorAll<HTMLElement>("[data-closes]").forEach((el) => {
-    if (past(el.dataset.closes)) el.textContent = el.dataset.closed ?? "";
-  });
-  document.querySelectorAll<HTMLElement>("[data-hide-after]").forEach((el) => {
-    if (past(el.dataset.hideAfter)) el.hidden = true;
-  });
 }
 
 legacyAnchors();
 header();
 reveal();
 animateWhenVisible();
-deadlines();
 analyticsControl();
 startAnalytics();
 

@@ -4,8 +4,11 @@
 /about/                /about         301
 /engineering.html      /engineering   301
 /engineering/          /engineering   301
-/work.html             /work          301
-/work/                 /work          301
+/ventures.html         /ventures      301
+/ventures/             /ventures      301
+/work                  /ventures      301
+/work.html             /ventures      301
+/work/                 /ventures      301
 /academy.html          /academy       301
 /academy/              /academy       301
 /contact.html          /contact       301
@@ -16,10 +19,17 @@
 # Plain-language addresses people are likely to type or link to.
 /research              /engineering   301
 /engineering-research  /engineering   301
-/products              /work          301
-/businesses            /work          301
-/resku                 /work#resku    301
+/products              /ventures      301
+/businesses            /ventures      301
+/resku                 /ventures#resku  301
+/veyl                  /ventures#veyl   301
+/resku-business        /ventures#veyl   301
+/projects              /ventures#contract  301
+/services              /ventures#contract  301
+/contract              /ventures#contract  301
 /fellowship            /academy       301
 /business-fellowship   /academy       301
 /privacy-policy        /privacy       301
-/brochure              /business-fellowship-27-brochure.pdf  301
+/brochure              /academy       301
+/business-fellowship-27-brochure.pdf  /academy  301
+/og-academy.jpg        /og-image.jpg  301

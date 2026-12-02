@@ -224,8 +224,8 @@ export function Photo({
     <figure className={className}>
       <Reveal className={`photo overflow-hidden rounded-[20px] bg-line ${ratio}`}>
         <img
-          src={imgUrl(img.id, 1200)}
-          srcSet={srcSet(img.id)}
+          src={imgUrl(img, 1200)}
+          srcSet={srcSet(img)}
           sizes={sizes}
           alt={img.alt}
           loading="lazy"
@@ -234,10 +234,12 @@ export function Photo({
           style={img.position ? { objectPosition: img.position } : undefined}
         />
       </Reveal>
-      <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[12.5px] leading-relaxed text-muted">
-        {caption && <span className="max-w-[60ch] text-body">{caption}</span>}
-        <span>Photo: {img.credit}, Unsplash</span>
-      </figcaption>
+      {(caption || img.credit) && (
+        <figcaption className="mt-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-[12.5px] leading-relaxed text-muted">
+          {caption && <span className="max-w-[60ch] text-body">{caption}</span>}
+          {img.credit && <span>Photo: {img.credit}, {img.source === "pexels" ? "Pexels" : "Unsplash"}</span>}
+        </figcaption>
+      )}
     </figure>
   );
 }

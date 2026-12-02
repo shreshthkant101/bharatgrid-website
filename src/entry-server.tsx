@@ -8,7 +8,7 @@ import Engineering from "./pages/Engineering";
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Privacy from "./pages/Privacy";
-import Work from "./pages/Work";
+import Ventures from "./pages/Ventures";
 import { head } from "./site/head";
 import { PAGES } from "./site/pages";
 import { abs } from "./site/schema";
@@ -17,7 +17,7 @@ const VIEWS: Record<Page, () => ReactElement> = {
   home: () => <Home />,
   about: () => <About />,
   engineering: () => <Engineering />,
-  work: () => <Work />,
+  ventures: () => <Ventures />,
   academy: () => <Academy />,
   contact: () => <Contact />,
   privacy: () => <Privacy />,

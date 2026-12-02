@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { company, NAV, telHref, type Page } from "../company";
+import { company, enquiry, NAV, telHref, type Page } from "../company";
 import { Container, External, Logo } from "./ui";
 
 const link = "link-draw text-[14px] text-body transition-colors hover:text-ink";
@@ -36,7 +36,7 @@ export function Footer({ page = "home" }: { page?: Page }) {
                 </li>
               ))}
             </Column>
-            <Column title="Initiatives">
+            <Column title="Ventures">
               <li>
                 <a href={company.reskuUrl} target="_blank" rel="noopener" className={`${link} inline-flex items-center gap-1.5`}>
                   Resku <External />
@@ -44,8 +44,8 @@ export function Footer({ page = "home" }: { page?: Page }) {
                 </a>
               </li>
               <li>
-                <a href="/work#resku-business" className={link}>
-                  Resku Business
+                <a href="/ventures#veyl" className={link}>
+                  VEYL
                 </a>
               </li>
               <li>
@@ -54,8 +54,8 @@ export function Footer({ page = "home" }: { page?: Page }) {
                 </a>
               </li>
               <li>
-                <a href="/academy#programme" className={link}>
-                  Business Fellowship Programme ’27
+                <a href={enquiry.project} className={`${link} font-medium text-ink`}>
+                  Request a project
                 </a>
               </li>
             </Column>

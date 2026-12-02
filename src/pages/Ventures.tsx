@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { APPLICATIONS_CLOSE, APPLY_URL, BROCHURE, fellowship } from "../academy/config";
+import { academy } from "../academy/config";
 import { company } from "../company";
 import { Layout } from "../components/Layout";
+import { ContractEngineering } from "../components/Contract";
 import { OpsViz } from "../components/Visuals";
 import { IMAGES } from "../images";
 import { Arrow, Container, display, External, h2, Label, MoreLink, PageIntro, Photo, Reveal, Status } from "../components/ui";
@@ -103,13 +104,120 @@ function Chapter({ n, label: name, title, children }: { n: string; label: string
   );
 }
 
+function WomensSafety() {
+  return (
+    <Reveal
+      as="section"
+      id="resku-womens-safety"
+      aria-labelledby="resku-womens-safety-title"
+      className="my-8 grid gap-8 rounded-[24px] border border-line-strong/70 bg-paper-2 p-6 sm:p-8 md:my-12 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-10"
+    >
+      <Photo
+        img={IMAGES.cabPassenger}
+        sizes="(min-width: 1240px) 430px, (min-width: 1024px) 40vw, 100vw"
+        ratio="aspect-[4/3] lg:aspect-[4/5]"
+        className="lg:col-span-5"
+      />
+      <div className="lg:col-span-7">
+        <Label tone="brand">Women’s safety</Label>
+        <h3
+          id="resku-womens-safety-title"
+          className={`${display} mt-5 max-w-[23ch] text-[clamp(1.9rem,3vw,2.65rem)] leading-[1.1]`}
+        >
+          More peace of mind <em className="text-brand">for women on the move.</em>
+        </h3>
+        <p className="mt-5 max-w-[52ch] text-[16px] leading-[1.75] text-body">
+          For the ride home, the daily commute and journeys on your own: staying connected should feel simple. Resku helps women keep trusted
+          people informed without constant calls or repeated check-ins.
+        </p>
+        <dl className="mt-7 space-y-4 text-[16px] leading-[1.65]">
+          {[
+            ["Less to remember", "Once you share a journey, updates help your people stay in the loop. Your arrival is shared automatically, taking care of the “I’m home” message."],
+            ["Simple when it matters", "A single tap can send an SOS, including from the lock screen, so reaching your people does not mean searching through your phone."],
+            ["Ready for patchy signal", "If an alert cannot go out, it waits on your phone and sends when signal returns. You do not have to keep retrying."],
+          ].map(([title, text]) => (
+            <div key={title} className="border-t border-line-strong/70 pt-4">
+              <dt className="font-semibold text-ink">{title}</dt>
+              <dd className="mt-1 text-body">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Reveal>
+  );
+}
+
+const VENTURES = [
+  {
+    name: "Resku",
+    href: "#resku",
+    sector: "Personal safety",
+    status: "In testing ahead of public launch",
+    text: "A safety app for individuals and families: shared journeys, automatic crash detection, one-tap SOS and alerts that wait for signal.",
+    tone: "bg-resku text-white",
+    dim: "text-white/75",
+    // the Resku wordmark, drawn in white through its own shape
+    mark: <span className="block h-10 w-[131px] bg-white [mask:url(/resku-wordmark.png)_left_center/contain_no-repeat]" />,
+  },
+  {
+    name: "VEYL",
+    href: "#veyl",
+    sector: "Business operations",
+    status: "In development",
+    text: "An operations platform for businesses, from enquiries and bookings to records, invoicing and accounts, with AI assistance built in.",
+    tone: "bg-night text-paper",
+    dim: "text-night-dim",
+    mark: <span className="text-[2.2rem] font-semibold leading-none tracking-[0.22em]">VEYL</span>,
+  },
+];
+
+/** The ventures at a glance, before each one's own section. */
+function Portfolio() {
+  return (
+    <section aria-labelledby="portfolio-title" className="pt-16 md:pt-24">
+      <Container>
+        <h2 id="portfolio-title" className="sr-only">
+          Our ventures
+        </h2>
+        <ul className="grid gap-5 md:grid-cols-2">
+          {VENTURES.map((x, i) => (
+            <Reveal as="li" key={x.name} delay={i * 100}>
+              <a
+                href={x.href}
+                className={`group flex h-full min-h-[300px] flex-col rounded-[24px] p-7 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-1 sm:p-9 ${x.tone}`}
+              >
+                <span className="flex items-start justify-between gap-6">
+                  <span aria-hidden="true">{x.mark}</span>
+                  <span className={`font-mono text-[12px] ${x.dim}`}>Venture {String(i + 1).padStart(2, "0")}</span>
+                </span>
+                <span className="mt-auto pt-12">
+                  <span className={`block text-[12px] font-semibold uppercase tracking-[0.16em] ${x.dim}`}>
+                    {x.sector} · {x.status}
+                  </span>
+                  <span className="mt-3 block max-w-[46ch] text-[16px] leading-[1.65]">{x.text}</span>
+                  <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium">
+                    <span className="sr-only">{x.name}: </span>
+                    Read more
+                    <Arrow />
+                  </span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </ul>
+        <p className="mt-6 text-[13.5px] text-muted">Both ventures are developed and operated by {company.legalName}.</p>
+      </Container>
+    </section>
+  );
+}
+
 function Resku() {
   return (
     <section id="resku" aria-labelledby="resku-title" className="py-24 md:py-32">
       <Container>
         <div className="grid gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
-            <Label n="01">Product</Label>
+            <Label n="01">Venture</Label>
           </div>
           <div className="md:col-span-8">
             <a href={company.reskuUrl} target="_blank" rel="noopener" className="inline-block" aria-label={`Resku: visit ${host} (opens in a new tab)`}>
@@ -133,10 +241,10 @@ function Resku() {
         </div>
 
         <Photo
-          img={IMAGES.family}
+          img={IMAGES.familyTrip}
           sizes="(min-width: 1240px) 1160px, 100vw"
-          ratio="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
-          caption="Resku starts with the people closest to you: family, and the friends who look out for you."
+          ratio="aspect-[4/3] sm:aspect-[16/9]"
+          caption="Every journey matters to someone. Resku helps families stay connected along the way."
           className="mt-14 md:mt-20"
         />
 
@@ -222,6 +330,8 @@ function Resku() {
             </ul>
           </Chapter>
 
+          <WomensSafety />
+
           <Chapter n="1.5" label="How it helps" title="From waiting for a phone call to knowing within moments.">
             <Reveal>
               <table className="block w-full text-left md:table">
@@ -277,25 +387,31 @@ function Resku() {
 
 function Business() {
   return (
-    <section id="resku-business" aria-labelledby="resku-business-title" className="border-t border-line bg-paper-2 py-24 md:py-32">
+    <section id="veyl" aria-labelledby="veyl-title" className="relative border-t border-line bg-paper-2 py-24 md:py-32">
+      {/* old links to /work#resku-business land here */}
+      <span id="resku-business" aria-hidden="true" className="absolute top-0" />
       <Container>
         <Reveal className="grid gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
-            <Label n="02">Product</Label>
+            <Label n="02">Venture</Label>
           </div>
           <div className="md:col-span-8">
-            <Status>Transport operations · in development</Status>
-            <h2 id="resku-business-title" className={`${h2} mt-5 max-w-[20ch]`}>
-              Resku Business: one system for running a transport operation.
+            <p aria-hidden="true" className="text-[44px] font-semibold leading-none tracking-[0.22em] text-ink md:text-[56px]">VEYL</p>
+            <div className="mt-8">
+              <Status>Business operations · in development</Status>
+            </div>
+            <h2 id="veyl-title" className={`${h2} mt-5 max-w-[20ch]`}>
+              VEYL: one system for running a business’s day-to-day work.
             </h2>
             <div className="mt-6 max-w-[60ch] space-y-5 text-[clamp(1.02rem,1.3vw,1.125rem)] leading-[1.75] text-body">
               <p>
-                Resku Business is an operations platform for passenger transport operators. It brings the day-to-day work of an operation, which is
-                often spread across calls, messages, registers and spreadsheets, into one system that every member of the team works from.
+                VEYL is an operations platform for businesses. It brings the day-to-day work of a company, which is often spread across calls,
+                messages, registers and spreadsheets, into one system that every member of the team works from, with AI assistance built in for
+                routine office work, acting only within limits the owner sets.
               </p>
               <p>
-                It is built on a neutral core, with the rules that differ between countries kept separately, so that it can serve operators in India
-                and beyond. Its architecture is described on{" "}
+                VEYL was built first for passenger transport operators, and is designed to serve businesses in other industries. It runs on a neutral
+                core, with the rules that differ between countries kept separately, so that it can serve businesses in India and beyond. Its architecture is described on{" "}
                 <a href="/engineering#operations" className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
                   Engineering &amp; Research
                 </a>
@@ -309,7 +425,7 @@ function Business() {
             img={IMAGES.bus}
             sizes="(min-width: 1024px) 700px, 100vw"
             ratio="aspect-[4/3] sm:aspect-[16/10]"
-            caption="Passenger transport runs on bookings, vehicles, drivers and duties. Resku Business keeps them in one system."
+            caption="VEYL began with passenger transport, where bookings, vehicles, drivers and duties have to stay in step."
             className="lg:col-span-7"
           />
           <Reveal delay={120} className="lg:col-span-5">
@@ -331,9 +447,9 @@ function Business() {
         </ul>
         <Reveal className="mt-14 md:pl-[calc(33.333%+0.833rem)]">
           <p className="max-w-[58ch] text-[15.5px] leading-[1.7] text-body">
-            Transport operators who would like to hear when Resku Business is ready can write to{" "}
-            <a href={`mailto:${company.email}?subject=Resku%20Business`} className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
-              {company.email}
+            Businesses that would like to hear when VEYL is available to them can write to{" "}
+            <a href={`mailto:${company.adminEmail}?subject=VEYL`} className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink">
+              {company.adminEmail}
             </a>
             .
           </p>
@@ -350,7 +466,7 @@ function Academy() {
         <Reveal className="grid gap-8 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-4">
             <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-sage">
-              <span className="font-mono font-normal tracking-normal text-mint">03</span>
+              <span className="font-mono font-normal tracking-normal text-mint">04</span>
               <span aria-hidden="true" className="h-px w-6 bg-white/30" />
               Initiative
             </p>
@@ -358,9 +474,7 @@ function Academy() {
           <div className="md:col-span-8">
             <p className="inline-flex items-center gap-2 text-[12px] font-medium text-sage">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-              <span data-closes={APPLICATIONS_CLOSE.toISOString()} data-closed="Talent development · applications for 2027 have closed">
-                Talent development · applications open until {fellowship.closes}
-              </span>
+              <span>{academy.status}</span>
             </p>
             <h2 id="academy-title" className={`${h2} mt-5 max-w-[20ch]`}>
               BharatGrid Academy: how we find and develop people.
@@ -371,29 +485,13 @@ function Academy() {
                 work on real business, and brings them into the company.
               </p>
               <p>
-                Its first programme, {fellowship.name}, runs for six months from {fellowship.begins}. It starts with three months of free evening
-                classes in Mohali, Monday to Friday, 6–8 PM. Members who perform well move on to a three-month paid internship in marketing or sales,
-                and members who perform well in the internship are offered full-time roles. Ten members are selected by interview, with no CV
-                required.
+                {academy.notice}
               </p>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
               <a href="/academy" className="btn btn-light">
-                Explore the programme
+                BharatGrid Academy
                 <Arrow />
-              </a>
-              <a
-                href={APPLY_URL}
-                target="_blank"
-                rel="noopener"
-                data-hide-after={APPLICATIONS_CLOSE.toISOString()}
-                className="btn btn-outline-light"
-              >
-                Apply <External />
-                <span className="sr-only"> (opens the application form in a new tab)</span>
-              </a>
-              <a href={BROCHURE.href} download={BROCHURE.file} className="text-[15px] text-sage underline decoration-white/30 underline-offset-[6px] hover:text-white">
-                Brochure ({BROCHURE.size})
               </a>
             </div>
           </div>
@@ -403,28 +501,30 @@ function Academy() {
   );
 }
 
-export default function Work() {
+export default function Ventures() {
   return (
-    <Layout page="work">
+    <Layout page="ventures">
       <PageIntro
-        crumb="Our Work"
-        label="Our Work"
+        crumb="Ventures"
+        label="Ventures"
         title={
           <>
-            Products where our engineering <em className="text-brand">meets real use.</em>
+            Companies we build, <em className="text-brand">own and operate.</em>
           </>
         }
         lede={
           <p>
-            Each product is built to stand on its own, and each one adds to what BharatGrid can do next. They are where we begin, not the limit of
-            what we intend to build.
+            BharatGrid Systems builds its own ventures: Resku, in personal safety, and VEYL, in business operations. Each is developed as a business
+            in its own right, with its own brand and direction, on the engineering and research of the group. We also build software for other
+            companies under contract.
           </p>
         }
       >
         <nav aria-label="On this page" className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[14px]">
           {[
             ["#resku", "Resku"],
-            ["#resku-business", "Resku Business"],
+            ["#veyl", "VEYL"],
+            ["#contract", "Contract and B2B engineering"],
             ["#academy", "BharatGrid Academy"],
           ].map(([href, text]) => (
             <a key={href} href={href} className="link-draw pb-0.5 text-muted transition-colors hover:text-ink">
@@ -433,8 +533,10 @@ export default function Work() {
           ))}
         </nav>
       </PageIntro>
+      <Portfolio />
       <Resku />
       <Business />
+      <ContractEngineering n="03" />
       <Academy />
       <section aria-labelledby="work-next-title" className="py-20 md:py-28">
         <Container className="grid gap-8 md:grid-cols-12">
@@ -443,7 +545,7 @@ export default function Work() {
           </div>
           <div className="md:col-span-8">
             <h2 id="work-next-title" className={`${display} max-w-[24ch] text-[clamp(1.8rem,3vw,2.6rem)] leading-[1.12]`}>
-              Read about the engineering behind these products, or get in touch.
+              Read about the engineering behind our ventures, or talk to us about a project.
             </h2>
             <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
               <MoreLink href="/engineering">Engineering &amp; Research</MoreLink>

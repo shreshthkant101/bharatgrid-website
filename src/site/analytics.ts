@@ -1,6 +1,5 @@
 // Microsoft Clarity: heatmaps and recordings of visits, disclosed at /privacy. The project ID is public by design (it
 // is in the script URL on every page). With no ID, nothing loads.
-import { APPLY_URL } from "../academy/config";
 
 export const CLARITY_ID = "z7sb2i1vbh";
 
@@ -32,8 +31,8 @@ function off() {
 /** What a click on a link means, as a Clarity event (filterable in its dashboard), or null for ordinary navigation. */
 function eventFor(a: HTMLAnchorElement) {
   const href = a.getAttribute("href") ?? "";
-  if (href.startsWith(APPLY_URL)) return "apply_click";
-  if (href.endsWith(".pdf")) return "brochure_download";
+  if (href.startsWith("mailto:") && href.includes("subject=Project%20request")) return "project_request";
+  if (href.startsWith("mailto:") && href.includes("subject=Business%20query")) return "business_query";
   if (href.startsWith("mailto:")) return "email_click";
   if (href.startsWith("tel:")) return "phone_click";
   if (a.hostname && a.hostname !== location.hostname) return "outbound_click";

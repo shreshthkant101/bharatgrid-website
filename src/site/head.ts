@@ -37,6 +37,7 @@ export function head(meta: PageMeta): string {
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image:alt" content="${esc(meta.og.alt)}" />`,
     `<script>${BOOT}</script>`,
     meta.noindex ? "" : `<script type="application/ld+json">${ldJson(graph(meta))}</script>`,
   ];

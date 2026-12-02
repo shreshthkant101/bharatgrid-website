@@ -1,3 +1,4 @@
+import { academy as academyInfo } from "../academy/config";
 import { company } from "../company";
 import type { PageMeta } from "./pages";
 
@@ -34,8 +35,9 @@ const organization = () => ({
   email: company.email,
   telephone: company.phone.replace(/\s/g, ""),
   contactPoint: [
-    { "@type": "ContactPoint", contactType: "general enquiries", email: company.email, telephone: company.phone.replace(/\s/g, "") },
-    { "@type": "ContactPoint", contactType: "customer support", email: company.grievanceEmail },
+    { "@type": "ContactPoint", contactType: "corporate, partnership and job enquiries", email: company.adminEmail },
+    { "@type": "ContactPoint", contactType: "consumer enquiries", email: company.email, telephone: company.phone.replace(/\s/g, "") },
+    { "@type": "ContactPoint", contactType: "grievances", email: company.grievanceEmail },
   ],
   knowsAbout: [
     "Software engineering",
@@ -48,7 +50,10 @@ const organization = () => ({
     "Privacy-preserving data collection",
     "Transport operations software",
   ],
-  brand: [{ "@type": "Brand", name: "Resku", url: company.reskuUrl }],
+  brand: [
+    { "@type": "Brand", name: "Resku", url: company.reskuUrl },
+    { "@type": "Brand", name: "VEYL", url: abs("/ventures#veyl") },
+  ],
   subOrganization: { "@id": IDS.academy },
   sameAs: company.social.map((s) => s.url),
 });
@@ -68,7 +73,7 @@ const academy = () => ({
   "@id": IDS.academy,
   name: "BharatGrid Academy",
   url: abs("/academy"),
-  description: "The professional training and talent development initiative of BharatGrid Systems. Its first programme is the Business Fellowship Programme ’27.",
+  description: `${academyInfo.description} ${academyInfo.status}.`,
   parentOrganization: { "@id": IDS.org },
 });
 

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
-import { APPLICATIONS_CLOSE, fellowship } from "../academy/config";
+import { academy } from "../academy/config";
 import { company } from "../company";
+import { ContractTeaser } from "../components/Contract";
 import { Diagram } from "../components/Diagram";
 import { Layout } from "../components/Layout";
 import { AREA_VISUALS, SignalGrid } from "../components/Visuals";
@@ -50,8 +51,8 @@ function Hero() {
 const FACTS: [string, string][] = [
   ["Registered", `${company.registeredYear}, SAS Nagar (Mohali), Punjab`],
   ["Resku", "Personal safety · in testing"],
-  ["Resku Business", "Transport operations · in development"],
-  ["BharatGrid Academy", "First cohort · January 2027"],
+  ["VEYL", "Business operations · in development"],
+  [academy.name, academy.status],
 ];
 
 function FactStrip() {
@@ -72,11 +73,11 @@ function FactStrip() {
 const STAGES = [
   {
     when: "Today",
-    text: "Two products in development, Resku and Resku Business. An engineering practice built on testing and evidence. And BharatGrid Academy, our training and hiring programme.",
+    text: "Two ventures in development, Resku and VEYL. An engineering practice built on testing and evidence. And BharatGrid Academy, our training and hiring programme.",
   },
   {
     when: "Next",
-    text: "Resku and Resku Business in public use, and BharatGrid Academy’s first cohort, from 1 January 2027.",
+    text: "Resku and VEYL in public use, with continued development of the engineering behind them.",
   },
   {
     when: "Direction",
@@ -159,7 +160,7 @@ const AREAS = [
     id: "operations",
     title: "Operations platforms",
     text: "Software that runs real businesses, from bookings and dispatch to billing, built so that every change is checked and recorded, and so that AI assistance can work within limits people set.",
-    today: "Resku Business, for passenger transport operators",
+    today: "VEYL, an operations platform for businesses",
   },
 ] as const;
 
@@ -211,31 +212,30 @@ const PRODUCTS = [
     name: "Resku",
     status: "Personal safety · in testing",
     text: "A safety app for families: shared journeys, automatic crash detection with a countdown to cancel, one-tap SOS, and alerts that wait for signal.",
-    href: "/work#resku",
+    href: "/ventures#resku",
     more: "The case study",
-    img: IMAGES.family as Img,
+    img: IMAGES.familyTrip as Img,
   },
   {
     n: "02",
-    name: "Resku Business",
-    status: "Transport operations · in development",
-    text: "An operations platform for passenger transport operators: bookings, dispatch, duty records, invoicing and customer accounts in one system.",
-    href: "/work#resku-business",
-    more: "More about Resku Business",
+    name: "VEYL",
+    status: "Business operations · in development",
+    text: "An operations platform for businesses: enquiries and bookings, dispatch, records, invoicing and accounts in one system, with AI assistance built in.",
+    href: "/ventures#veyl",
+    more: "More about VEYL",
     img: IMAGES.bus as Img,
   },
   {
     n: "03",
     name: "BharatGrid Academy",
-    status: "Talent · applications open until 30 November 2026",
-    closes: true,
-    text: `How we find and develop people. Its first programme, ${fellowship.name}, starts with free evening training in Mohali and leads, on performance, to a paid internship and full-time roles.`,
+    status: academy.status,
+    text: academy.description,
     href: "/academy",
     more: "BharatGrid Academy",
   },
 ];
 
-/** A product's picture in its row: a photograph for Resku and Resku Business, the stage path for the Academy. */
+/** A venture's picture in its row: a photograph for Resku and VEYL, the stage path for the Academy. */
 function Thumb({ img }: { img?: Img }) {
   const box = "relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-2xl sm:h-[104px] sm:w-[140px]";
   if (!img) {
@@ -253,8 +253,8 @@ function Thumb({ img }: { img?: Img }) {
   return (
     <span className={box}>
       <img
-        src={imgUrl(img.id, 480)}
-        srcSet={srcSet(img.id)}
+        src={imgUrl(img, 480)}
+        srcSet={srcSet(img)}
         sizes="140px"
         alt=""
         loading="lazy"
@@ -272,9 +272,14 @@ function Work() {
       <SectionHead
         id="work-title"
         n="03"
-        label="Our work"
-        title={["Products are", <em className="text-brand">where we begin.</em>]}
-        intro={<p>They are the clearest evidence of our engineering, and the first of the things we intend to build.</p>}
+        label="Our ventures"
+        title={["Ventures we", <em className="text-brand">build and operate.</em>]}
+        intro={
+          <p>
+            Resku and VEYL are developed and operated by BharatGrid Systems, each as a business in its own right. They are the clearest evidence of
+            our engineering.
+          </p>
+        }
       />
       <ul className="mt-14 border-t border-ink md:mt-20">
         {PRODUCTS.map((p, i) => (
@@ -289,13 +294,7 @@ function Work() {
                 <span className={`${display} block text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.02] transition-transform duration-500 group-hover:translate-x-1.5`}>{p.name}</span>
                 <span className="mt-2.5 block">
                   <Status>
-                    {p.closes ? (
-                      <span data-closes={APPLICATIONS_CLOSE.toISOString()} data-closed="Talent · applications for 2027 have closed">
-                        {p.status}
-                      </span>
-                    ) : (
-                      p.status
-                    )}
+                    {p.status}
                   </Status>
                 </span>
                 </span>
@@ -330,25 +329,20 @@ const PRINCIPLES = [
 
 function Principles() {
   return (
-    <Section id="principles" tone="night" className="relative overflow-hidden">
-      <div aria-hidden="true" className="dot-grid-night pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      <div className="relative">
-        <SectionHead id="principles-title" n="04" label="How we work" tone="night" title={["Principles we", <em className="text-mint">hold ourselves to.</em>]} />
-        <ul className="mt-16 grid gap-px overflow-hidden rounded-[20px] bg-white/10 md:mt-20 md:grid-cols-2">
-          {PRINCIPLES.map(([title, text], i) => (
-            <Reveal as="li" key={title} delay={(i % 2) * 90} className="group bg-night p-7 transition-colors duration-500 hover:bg-night-2 sm:p-10">
-              <span className={`${display} block text-[3.2rem] leading-none text-mint/30 transition-colors duration-500 group-hover:text-mint`}>{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-6 text-[19px] font-semibold tracking-[-0.015em]">{title}</h3>
-              <p className="mt-2 max-w-[44ch] text-[15.5px] leading-[1.7] text-night-dim">{text}</p>
-            </Reveal>
-          ))}
-        </ul>
-        <Reveal className="mt-14">
-          <MoreLink href="/about" tone="night">
-            About BharatGrid
-          </MoreLink>
-        </Reveal>
-      </div>
+    <Section id="principles" tone="paper-2">
+      <SectionHead id="principles-title" n="05" label="How we work" title={["Principles we", <em className="text-brand">hold ourselves to.</em>]} />
+      <ul className="mt-16 grid gap-px overflow-hidden rounded-[20px] border border-line-strong/70 bg-line-strong/70 md:mt-20 md:grid-cols-2">
+        {PRINCIPLES.map(([title, text], i) => (
+          <Reveal as="li" key={title} delay={(i % 2) * 90} className="group bg-paper p-7 transition-colors duration-500 hover:bg-sage sm:p-10">
+            <span className={`${display} block text-[3.2rem] leading-none text-brand/25 transition-colors duration-500 group-hover:text-brand`}>{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="mt-6 text-[19px] font-semibold tracking-[-0.015em]">{title}</h3>
+            <p className="mt-2 max-w-[44ch] text-[15.5px] leading-[1.7] text-body">{text}</p>
+          </Reveal>
+        ))}
+      </ul>
+      <Reveal className="mt-14">
+        <MoreLink href="/about">About BharatGrid</MoreLink>
+      </Reveal>
     </Section>
   );
 }
@@ -412,6 +406,7 @@ export default function Home() {
       <Direction />
       <Engineering />
       <Work />
+      <ContractTeaser />
       <Principles />
       <Invitation />
     </Layout>

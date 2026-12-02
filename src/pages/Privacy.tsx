@@ -7,7 +7,7 @@ const link = "underline decoration-line-strong decoration-1 underline-offset-[5p
 const MICROSOFT_PRIVACY = "https://www.microsoft.com/privacy/privacystatement";
 
 /** Change this date whenever the notice changes. */
-const UPDATED = "15 November 2026";
+const UPDATED = "21 November 2026";
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -97,15 +97,15 @@ export default function Privacy() {
               pages and to protect it from attacks.
             </p>
             <p>
-              Some photographs on this website are delivered by Unsplash’s image service (images.unsplash.com), which receives the same
-              kind of technical information, such as your IP address, in order to send the images to your browser.
+              Some photographs on this website are delivered by Unsplash’s image service (images.unsplash.com) and Pexels (images.pexels.com).
+              These services receive technical information, such as your IP address, in order to send the images to your browser.
             </p>
           </Part>
 
-          <Part id="applications" title="If you apply to BharatGrid Academy">
+          <Part id="applications" title="Academy application information">
             <p>
-              Applications for the Business Fellowship Programme ’27 are made through a Google Form, which Google hosts. We use what you send to
-              assess your application and to contact you about it.
+              Academy applications are currently closed. If you previously submitted information through our Google Form, hosted by Google,
+              we use that information to assess your application and to contact you about it.
             </p>
           </Part>
 

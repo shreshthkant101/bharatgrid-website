@@ -1,14 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
+import { academy } from "../academy/config";
 import { Reveal } from "./ui";
 
-/** How the work connects: products and initiatives build capabilities the company keeps, and those point to
+/** How the work connects: ventures and initiatives build capabilities the company keeps, and those point to
  *  where BharatGrid is heading. Solid = exists today; dashed = direction. The list is the real content (and
  *  what phones show); the drawing is the same thing for wide screens. */
 
 const PRODUCTS = [
   { name: "Resku", note: "Personal safety · in testing", y: 120 },
-  { name: "Resku Business", note: "Transport operations · in development", y: 235 },
-  { name: "BharatGrid Academy", note: "Talent · first cohort from January 2027", y: 350 },
+  { name: "VEYL", note: "Business operations · in development", y: 235 },
+  { name: academy.name, note: academy.status, y: 350 },
 ];
 
 const CAPABILITIES = [
@@ -40,7 +41,7 @@ function Drawing() {
   return (
     <svg viewBox="0 0 1120 470" className="hidden h-auto w-full lg:block" aria-hidden="true" focusable="false">
       <g style={mono} fontSize="11" letterSpacing="1.4" fill="var(--color-muted)">
-        <text x="0" y="28">PRODUCTS AND INITIATIVES</text>
+        <text x="0" y="28">VENTURES AND INITIATIVES</text>
         <text x="436" y="28">CAPABILITIES WE KEEP</text>
         <text x="830" y="28">DIRECTION</text>
       </g>
@@ -114,7 +115,7 @@ export function Diagram() {
         <div className="dot-grid rounded-[20px] border border-line-strong/70 bg-paper px-6 py-10 sm:px-10 md:py-14">
           <Drawing />
           <div className="lg:sr-only">
-            <Group title="Products and initiatives">
+            <Group title="Ventures and initiatives">
               {PRODUCTS.map((p) => (
                 <li key={p.name} className="flex items-start gap-3">
                   <span aria-hidden="true" className="mt-[7px] h-2 w-2 shrink-0 bg-brand" />

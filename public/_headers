@@ -11,6 +11,12 @@
 /og/*
   Cache-Control: public, max-age=86400
 
+/images/*
+  Cache-Control: public, max-age=86400
+
+/og-image.jpg
+  Cache-Control: public, max-age=86400
+
 # The workers.dev address serves the same site; only bharatgridsystems.com should be indexed.
 https://bharatgridsystems.resku-group.workers.dev/*
   X-Robots-Tag: noindex

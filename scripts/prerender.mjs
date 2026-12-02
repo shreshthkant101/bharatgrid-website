@@ -25,9 +25,6 @@ for (const p of pages) {
   const preloads = `${playfair}\n    ${inter}`;
   html = html.replace("<!--head-->", `${preloads}\n    ${p.head}`).replace("<!--app-->", p.html());
 
-  // /academy's React bundle hydrates the Apply buttons; let the fonts its first screen needs arrive first.
-  if (p.page === "academy") html = html.replace(/<script type="module" crossorigin src=/, '<script type="module" fetchpriority="low" crossorigin src=');
-
   // Inline the stylesheets (about 9 KB compressed): one less request between the HTML and the first paint.
   for (const [tag, href] of [...html.matchAll(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g)]) {
     const css = await readFile(new URL(`dist${href}`, root), "utf8");
@@ -48,8 +45,9 @@ for (const p of pages) {
   console.log(`prerendered dist/${p.file}`);
 }
 
-const lastmod = new Date().toISOString().slice(0, 10);
-const urls = sitemap.map((loc) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`).join("\n");
+// A build date isn't a page's modification date. Omit optional lastmod until we track significant
+// content changes per page, so a routine rebuild doesn't claim that every page was just updated.
+const urls = sitemap.map((loc) => `  <url>\n    <loc>${loc}</loc>\n  </url>`).join("\n");
 await writeFile(
   new URL("dist/sitemap.xml", root),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

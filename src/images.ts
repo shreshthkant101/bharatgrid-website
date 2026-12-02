@@ -1,14 +1,20 @@
-// Photographs for Resku and Resku Business, from Unsplash (Unsplash License: free for commercial use; credited anyway), served from
-// Unsplash's image service in the size each screen needs. Real places and everyday scenes only: none of
-// these show our team, our office, our classes or our members, and captions never say they do.
-export type Img = { id: string; alt: string; credit: string; position?: string };
+// Stock photographs use Unsplash or Pexels; supplied assets are served locally.
+// These are illustrative scenes, not photographs of our team, office, classes or members.
+export type Img = { id: string; alt: string; credit?: string; position?: string; source?: "pexels" | "local" };
 
 export const IMAGES = {
-  family: {
-    id: "photo-1567122087721-47b09b61e1d1",
-    alt: "A family of three generations smiling outdoors",
-    credit: "Ashwini Chaudhary (Monty)",
-    position: "50% 35%",
+  familyTrip: {
+    id: "14124346",
+    source: "pexels",
+    alt: "An Indian mother and father smiling with their child at a parked car",
+    credit: "Patel Ankit",
+    position: "50% 25%",
+  },
+  cabPassenger: {
+    id: "/images/resku-cab-passenger.webp",
+    source: "local",
+    alt: "A woman looking out of a cab window at night, with city lights reflected in the glass",
+    position: "55% 50%",
   },
   nightRoad: {
     id: "photo-1612709940821-088f5509b7c4",
@@ -24,5 +30,9 @@ export const IMAGES = {
 } satisfies Record<string, Img>;
 
 const WIDTHS = [480, 800, 1200, 1600, 2200];
-export const imgUrl = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=72`;
-export const srcSet = (id: string) => WIDTHS.map((w) => `${imgUrl(id, w)} ${w}w`).join(", ");
+export function imgUrl(img: Img, w: number) {
+  if (img.source === "local") return img.id;
+  if (img.source === "pexels") return `https://images.pexels.com/photos/${img.id}/pexels-photo-${img.id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+  return `https://images.unsplash.com/${img.id}?auto=format&fit=crop&w=${w}&q=72`;
+}
+export const srcSet = (img: Img) => img.source === "local" ? undefined : WIDTHS.map((w) => `${imgUrl(img, w)} ${w}w`).join(", ");

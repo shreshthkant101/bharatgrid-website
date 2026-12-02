@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { fellowship } from "../academy/config";
-import { company, telHref } from "../company";
+import { academy } from "../academy/config";
+import { company, enquiry, telHref } from "../company";
 import { Layout } from "../components/Layout";
 import { Arrow, Container, display, h2, Label, MoreLink, PageIntro, Reveal, Section, SectionHead } from "../components/ui";
 
@@ -50,14 +50,14 @@ const FACTS: [string, ReactNode][] = [
   ],
   ["What we do", "Software and AI/ML engineering: research-driven products and intelligent systems"],
   [
-    "Products and initiatives",
+    "Ventures and initiatives",
     <>
-      <a href="/work#resku" className={inline}>
+      <a href="/ventures#resku" className={inline}>
         Resku
       </a>
       ,{" "}
-      <a href="/work#resku-business" className={inline}>
-        Resku Business
+      <a href="/ventures#veyl" className={inline}>
+        VEYL
       </a>{" "}
       and{" "}
       <a href="/academy" className={inline}>
@@ -85,8 +85,8 @@ const QUESTIONS: [string, ReactNode][] = [
     "What does BharatGrid Systems do?",
     <>
       BharatGrid Systems is an Indian software and AI/ML engineering company. It builds research-driven products and intelligent systems, and works
-      towards the digital infrastructure that industries, institutions and essential services depend on. Its current work includes Resku, Resku
-      Business and BharatGrid Academy.
+      towards the digital infrastructure that industries, institutions and essential services depend on. Its ventures are Resku and VEYL; it also runs
+      BharatGrid Academy and takes on contract and B2B engineering for other companies.
     </>,
   ],
   ["Where is BharatGrid Systems based?", <>Its registered office is in SAS Nagar (Mohali), Punjab, India.</>],
@@ -108,12 +108,26 @@ const QUESTIONS: [string, ReactNode][] = [
   [
     "What is BharatGrid Academy?",
     <>
-      BharatGrid Academy is the company’s professional training and talent development initiative. Its first programme,{" "}
+      {academy.description} {academy.status}. See the{" "}
       <a href="/academy" className={inline}>
-        {fellowship.name}
+        Academy page
+      </a>{" "}
+      for updates.
+    </>,
+  ],
+  [
+    "Does BharatGrid build software for other companies?",
+    <>
+      Yes. Alongside its own ventures, BharatGrid Systems takes on contract projects and long-term B2B engineering for companies and institutions.
+      Client work is confidential. See{" "}
+      <a href="/ventures#contract" className={inline}>
+        contract and B2B engineering
       </a>
-      , begins on {fellowship.begins} with free evening classes in marketing and sales in Mohali. Members who perform well move on to a paid
-      internship, and can then be offered full-time roles.
+      , or{" "}
+      <a href={enquiry.project} className={inline}>
+        request a project
+      </a>
+      .
     </>,
   ],
   [
@@ -189,7 +203,7 @@ export default function About() {
           infrastructure that other organisations can build on. That is a direction, and a long one.
         </p>
         <p>
-          Today we have two products in development and a training academy. Nothing on this site should be read as a claim that we have built
+          Today we have two ventures in development, Resku and VEYL, a training academy, and contract engineering for other companies. Nothing on this site should be read as a claim that we have built
           national-scale systems. It is a description of where we are heading, and of why we build the way we do.
         </p>
         <p>
@@ -197,10 +211,10 @@ export default function About() {
             Engineering &amp; Research
           </a>{" "}
           sets out the work behind that direction, and{" "}
-          <a href="/work" className={inline}>
-            Our Work
+          <a href="/ventures" className={inline}>
+            Ventures
           </a>{" "}
-          the products it is in today.
+          the ventures it is in today.
         </p>
       </Essay>
 
@@ -229,9 +243,7 @@ export default function About() {
       <Essay id="people" n="04" label="People" title="We would rather develop people than only hire them." tone="paper-2">
         <p>
           BharatGrid Academy is how we find and develop the people who build the company. It trains people properly, gives real responsibility to
-          those who earn it, and is designed to bring them into the team. Its first programme, {fellowship.name}, starts with free evening classes,
-          so students and working professionals can take part, and it is open to anyone who wants to grow in their career, whatever their degree or
-          background.
+          those who earn it, and is designed to bring them into the team. {academy.status}.
         </p>
         <p>
           <a href="/academy" className={inline}>

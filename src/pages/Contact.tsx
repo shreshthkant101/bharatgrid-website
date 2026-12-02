@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { company, telHref } from "../company";
+import { EnquiryButtons } from "../components/Contract";
 import { Layout } from "../components/Layout";
 import { Container, display, PageIntro, Reveal } from "../components/ui";
 
@@ -7,36 +8,32 @@ const link = "underline decoration-line-strong decoration-1 underline-offset-[6p
 
 const ROUTES: { title: string; text: string; action: ReactNode }[] = [
   {
-    title: "Business and partnerships",
-    text: "Enquiries from companies, institutions, universities and partners interested in our engineering or products.",
-    action: (
-      <a href={`mailto:${company.email}`} className={link}>
-        {company.email}
-      </a>
-    ),
-  },
-  {
-    title: "BharatGrid Academy",
-    text: "Questions about the Business Fellowship Programme ’27 and how to apply. Most answers are on the Academy page.",
+    title: "Projects for your company",
+    text: "Contract projects and long-term B2B engineering. Tell us what you need built, or ask a question first. Client work is confidential.",
     action: (
       <>
-        <a href="/academy" className={link}>
-          bharatgridsystems.com/academy
+        <EnquiryButtons className="sm:flex-col sm:items-stretch" />
+        <a href="/ventures#contract" className={`mt-5 inline-block text-[15px] ${link}`}>
+          How we work with companies
         </a>
-        <span className="mt-1 block">
-          <a href={`mailto:${company.email}?subject=BharatGrid%20Academy`} className={link}>
-            {company.email}
-          </a>
-        </span>
       </>
     ),
   },
   {
-    title: "Support, queries and grievances",
-    text: "Help with our products, questions about how we handle data, and any grievance.",
+    title: "Corporate, partnership and job enquiries",
+    text: "For companies, institutions and potential partners, and anyone interested in working with us.",
     action: (
-      <a href={`mailto:${company.grievanceEmail}`} className={link}>
-        {company.grievanceEmail}
+      <a href={`mailto:${company.adminEmail}`} className={link}>
+        {company.adminEmail}
+      </a>
+    ),
+  },
+  {
+    title: "Consumer enquiries",
+    text: "Questions about our products, help using them and other consumer enquiries.",
+    action: (
+      <a href={`mailto:${company.email}`} className={link}>
+        {company.email}
       </a>
     ),
   },
@@ -53,7 +50,7 @@ export default function Contact() {
             Get in <em className="text-brand">touch.</em>
           </>
         }
-        lede={<p>For business enquiries, partnerships, BharatGrid Academy and official correspondence, please contact us using the details below.</p>}
+        lede={<p>For project requests, corporate enquiries, partnerships, job opportunities or help with our products, please contact us using the details below.</p>}
       />
 
       <section aria-labelledby="routes-title" className="py-20 md:py-28">
@@ -61,7 +58,7 @@ export default function Contact() {
           <h2 id="routes-title" className="sr-only">
             Who to contact
           </h2>
-          <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {ROUTES.map((r, i) => (
               <Reveal as="li" key={r.title} delay={i * 90} className="group flex flex-col rounded-[20px] border border-line-strong/70 bg-paper p-7 transition-[border-color,transform,box-shadow] duration-500 hover:-translate-y-1 hover:border-ink/40 hover:shadow-[0_24px_50px_-30px_rgb(29_36_32/0.45)] sm:p-8">
                 <span aria-hidden="true" className="mb-6 block font-mono text-[12px] text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
@@ -105,7 +102,15 @@ export default function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">General enquiries</dt>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Corporate, partnership and job enquiries</dt>
+                <dd className="mt-3 text-[clamp(1.1rem,1.6vw,1.3rem)] leading-[1.6] text-ink">
+                  <a href={`mailto:${company.adminEmail}`} className={link}>
+                    {company.adminEmail}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Consumer enquiries</dt>
                 <dd className="mt-3 text-[clamp(1.1rem,1.6vw,1.3rem)] leading-[1.6] text-ink">
                   <a href={`mailto:${company.email}`} className={link}>
                     {company.email}
@@ -113,7 +118,7 @@ export default function Contact() {
                 </dd>
               </div>
               <div>
-                <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Queries and grievances</dt>
+                <dt className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted">Grievances</dt>
                 <dd className="mt-3 text-[clamp(1.1rem,1.6vw,1.3rem)] leading-[1.6] text-ink">
                   <a href={`mailto:${company.grievanceEmail}`} className={link}>
                     {company.grievanceEmail}
